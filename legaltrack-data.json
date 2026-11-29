@@ -4590,7 +4590,7 @@
       "name": "김유석 Russell Investments Korea 대표이사 퇴사·스톡옵션 대응",
       "client": "김유석",
       "type": "biz-b",
-      "status": "prospect",
+      "status": "hold",
       "areas": [
         "노동",
         "일반자문"
@@ -4623,7 +4623,8 @@
       "driveLinkLabel": "사건 폴더",
       "memo": "2026-11-25 수임준비 등록. 친한 동생 지인 자문(RIK 대표이사, 근속 약 18년, 2027년 퇴사 예정). 보수 유형은 미정이라 임시로 Biz Building 입력 — 확정되면 수정. 다음 할 일: 본인 고용계약서·등기부(임기)·정관·스톡옵션 Plan·부여계약서 수령 후 검토. 스톡옵션 계약서는 추후 받을 예정.",
       "clientId": null,
-      "contactId": null
+      "contactId": null,
+      "hold_from": "prospect"
     },
     {
       "id": "mwxh2dmct4zu9",
