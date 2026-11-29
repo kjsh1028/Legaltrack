@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta name="app-version" content="2026112503">
+<meta name="app-version" content="2026112901">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
@@ -538,7 +538,7 @@ if('serviceWorker' in navigator){
 
 
 const CFG_KEY='lt_cfg_v7',LOCAL_KEY='lt_data_v7';
-const APP_VERSION='2026112503';
+const APP_VERSION='2026112901';
 let CFG={supaUrl:'',supaKey:'',usdKrw:1380,cnyKrw:190,ghToken:'',ghRepo:'kjsh1028/Legaltrack',ghBranch:'main',anthropicKey:'',driveSyncUrl:''};
 let D={matters:[],entries:[],payments:[],clients:[],contacts:[],todos:[],expenses:[],cardExpenses:[]};
 let curTab=0,timerObj=null,timerIv=null;
@@ -578,7 +578,7 @@ function fmtD(d){if(!d)return'';const dt=new Date(d+'T00:00:00');return(dt.getMo
 function addCommas(v){return v.replace(/\D/g,'').replace(/\B(?=(\d{3})+(?!\d))/g,',');}
 function numInput(el){el.value=addCommas(el.value);}
 function getRaw(id){return parseFloat((document.getElementById(id)?.value||'0').replace(/,/g,''))||0;}
-function statsNow(){const now=new Date(),ws=new Date(now);ws.setDate(now.getDate()-now.getDay());ws.setHours(0,0,0,0);const ms=new Date(now.getFullYear(),now.getMonth(),1);return{today:D.entries.filter(e=>e.date===today()).reduce((s,e)=>s+e.minutes,0),week:D.entries.filter(e=>new Date(e.date+'T00:00:00')>=ws).reduce((s,e)=>s+e.minutes,0),month:D.entries.filter(e=>new Date(e.date+'T00:00:00')>=ms).reduce((s,e)=>s+e.minutes,0),total:D.entries.reduce((s,e)=>s+e.minutes,0)};}
+function statsNow(){const now=new Date(),ws=new Date(now);ws.setDate(now.getDate()-((now.getDay()+4)%7));ws.setHours(0,0,0,0);const ms=new Date(now.getFullYear(),now.getMonth(),1);return{today:D.entries.filter(e=>e.date===today()).reduce((s,e)=>s+e.minutes,0),week:D.entries.filter(e=>new Date(e.date+'T00:00:00')>=ws).reduce((s,e)=>s+e.minutes,0),month:D.entries.filter(e=>new Date(e.date+'T00:00:00')>=ms).reduce((s,e)=>s+e.minutes,0),total:D.entries.reduce((s,e)=>s+e.minutes,0)};}
 async function fetchLiveRates(){try{const r=await fetch('https://open.er-api.com/v6/latest/KRW');const d=await r.json();if(d.rates?.USD){CFG.usdKrw=Math.round(1/d.rates.USD);CFG.cnyKrw=Math.round(1/d.rates.CNY);saveCFG();return true;}}catch(e){}try{const r=await fetch('https://api.exchangerate-api.com/v4/latest/KRW');const d=await r.json();if(d.rates?.USD){CFG.usdKrw=Math.round(1/d.rates.USD);CFG.cnyKrw=Math.round(1/d.rates.CNY);saveCFG();return true;}}catch(e){}return false;}
 const MTYPE={
   'time-b':{label:'Time Billing',ico:'⏱',cls:'time-b',tagCls:'g',color:'var(--green)'},
@@ -1414,8 +1414,8 @@ function renderTimeResults(){
   if(_timePresetQ==='today'){from=to=today();}
   else if(_timePresetQ==='week'){
     const ws=new Date(now);
-    // 토요일(6) 시작: 일(0)→1일전, 월→2, ..., 금(5)→6일전, 토(6)→0일전
-    ws.setDate(now.getDate()-((now.getDay()+1)%7));
+    // 수요일 시작 (타임 보고 주기: 수~화): 수(3)→0일전, 목→1, ..., 화(2)→6일전
+    ws.setDate(now.getDate()-((now.getDay()+4)%7));
     // toISOString은 UTC라 시간대 오류 발생 → 로컬 날짜 직접 계산
     const y=ws.getFullYear(),m=String(ws.getMonth()+1).padStart(2,'0'),d=String(ws.getDate()).padStart(2,'0');
     from=`${y}-${m}-${d}`;to=today();
