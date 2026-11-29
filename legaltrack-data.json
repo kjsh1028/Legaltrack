@@ -4060,7 +4060,7 @@
       "name": "넥스트젠바이오(NextGen Bio)–춘양자본(春阳资本) 지분투자 LOI (Leo Kwon 주선)",
       "client": "",
       "type": "time-b",
-      "status": "prospect",
+      "status": "hold",
       "areas": [
         "M&A"
       ],
@@ -4092,7 +4092,8 @@
       "driveLinkLabel": "사건 폴더",
       "memo": "",
       "clientId": null,
-      "contactId": null
+      "contactId": null,
+      "hold_from": "prospect"
     },
     {
       "id": "mwhwatyv4tbg3",
