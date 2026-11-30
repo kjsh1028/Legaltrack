@@ -4711,6 +4711,14 @@
   ],
   "entries": [
     {
+      "id": "mx2sddrvgd1as",
+      "matterId": "mw92ocppsdc2f",
+      "date": "2026-11-30",
+      "minutes": 90,
+      "description": "임시 주총 안건과 이사회 결의 시점, 사채권자 동의 내용 방식 검토 고객 의견 전달",
+      "billable": true
+    },
+    {
       "id": "mx2scajlngy5x",
       "matterId": "mq20ac8bqbt35",
       "date": "2026-11-30",
