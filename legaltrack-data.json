@@ -4711,6 +4711,14 @@
   ],
   "entries": [
     {
+      "id": "mx43lr5a3cri6",
+      "matterId": "mq20ac8bqbt35",
+      "date": "2026-12-01",
+      "minutes": 60,
+      "description": "글로벌 데이터 권규석 대표와 전화 미팅 구체적 협의 논의 및 내부 검토",
+      "billable": true
+    },
+    {
       "id": "mx3yunh1s3wti",
       "matterId": "mq20hw066a9x0",
       "date": "2026-12-01",
