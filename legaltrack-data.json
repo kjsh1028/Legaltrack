@@ -4711,6 +4711,14 @@
   ],
   "entries": [
     {
+      "id": "mx3yunh1s3wti",
+      "matterId": "mq20hw066a9x0",
+      "date": "2026-12-01",
+      "minutes": 60,
+      "description": "지분 양도시 세금 이슈 특히 한중 협약에 의해 소득세 부과 주체와 방법에 대한 내부 논의 및 검토",
+      "billable": true
+    },
+    {
       "id": "mx38rhiq3v9dq",
       "matterId": "mwk65w0lbycl4",
       "date": "2026-11-30",
