@@ -4707,6 +4707,46 @@
       "memo": "2026-11-29 수임준비 등록. 이상만 팀장 카톡 2026-11-29, 질의사항 미수령. 자료: 고시 제2026-28호·세칙 별표5·금융위 보도자료 2건·키움 3팀 내부자료. 보수 유형 미정(청라 의견서처럼 Fixed Fee 여부 확인). 다음 할 일: 질의사항·용도·대상 딜·기한 확인.",
       "clientId": "mrd1j5juo3ywl",
       "contactId": "mrd1iqrizpu0p"
+    },
+    {
+      "id": "mx4f17b2cu1oi",
+      "code": "메인스트리트/GEN/지배구조개편",
+      "name": "메인스트리트 그룹 지배구조 개편 (박순우 대표)",
+      "client": "MS 파트너스 (메인스트리트)",
+      "type": null,
+      "status": "prospect",
+      "areas": [
+        "M&A"
+      ],
+      "retainer_amount": null,
+      "retainer_cur": "KRW",
+      "rate": null,
+      "rate_cur": "KRW",
+      "cap_amount": null,
+      "estimated_amount": null,
+      "cap_cur": "KRW",
+      "ret_total": null,
+      "ret_cur": null,
+      "monthly_hours": null,
+      "overage_rate": null,
+      "ret_start": null,
+      "ret_end": null,
+      "lit_retainer": null,
+      "lit_balance": null,
+      "lit_mode": null,
+      "contingency_amount": null,
+      "contingency_condition": null,
+      "achievement_type": "solo",
+      "collab_team": "",
+      "my_ratio": 100,
+      "billed_amount": null,
+      "billed_cur": "KRW",
+      "starred": false,
+      "driveLink": "https://drive.google.com/drive/folders/1u8A9fyBUlztsVL9KRcojhKmDqVaSkive",
+      "driveLinkLabel": "사건 폴더",
+      "memo": "2026-12-01 수임준비 등록. 박순우 대표 카톡 의뢰(12/1): MS 파트너스가 MS 인베스트먼트와의 거래로 MS 벤처스 51% 직접 보유하는 구조로 개편. 거래 디테일 수령 대기. 보수 유형 미정. 다음 할 일: 거래 방식·대가, 3사 등기·정관·주주명부, MS 벤처스 인허가 종류 확인.",
+      "clientId": "mx4f17aiu0n64",
+      "contactId": "mx4f17ast4cso"
     }
   ],
   "entries": [
@@ -10142,6 +10182,14 @@
       "industry": "IT",
       "note": "임세만 소개",
       "contacts": []
+    },
+    {
+      "id": "mx4f17aiu0n64",
+      "name": "MS 파트너스 (메인스트리트)",
+      "country": "한국",
+      "industry": "투자(PE·VC)",
+      "note": "메인스트리트 그룹 지주 역할. 박순우 대표",
+      "contacts": []
     }
   ],
   "contacts": [
@@ -10588,6 +10636,23 @@
       "address": "",
       "tags": [],
       "note": "李运杰 LI YUNJIE. 메타사이클㈜ 대표이사, DaBen Innovation Limited 단독 이사. 2026-11-24 국내 자회사 설립 건 고객"
+    },
+    {
+      "id": "mx4f17ast4cso",
+      "name": "박순우",
+      "title": "대표",
+      "dept": "",
+      "company": "MS 파트너스 (메인스트리트)",
+      "clientId": "mx4f17aiu0n64",
+      "email": "",
+      "mobile": "",
+      "tel": "",
+      "wechat": "",
+      "kakao": "",
+      "met_date": "",
+      "address": "",
+      "tags": [],
+      "note": "메인스트리트 대표, 카톡으로 연락. 2026-12-01 지배구조 개편 건 의뢰"
     }
   ],
   "todos": [
