@@ -1584,7 +1584,7 @@
     },
     {
       "id": "ms9pckny0mc2l",
-      "code": "SM 화진 쿤산리카이 지분양도",
+      "code": "SM화진/GEN/쑤저우 바이자오",
       "name": "SM 화진 쿤산리카이 지분양도 소송",
       "client": "대성법무법인",
       "type": "litigation",
@@ -1620,7 +1620,8 @@
       "contactId": "mrk23pjiepb6z",
       "areas": [
         "소송"
-      ]
+      ],
+      "hold_from": null
     },
     {
       "id": "ms9q2kj9qryyi",
