@@ -4752,6 +4752,14 @@
   ],
   "entries": [
     {
+      "id": "mx5hrddr3lfln",
+      "matterId": "mq20hw066a9x0",
+      "date": "2026-12-02",
+      "minutes": 60,
+      "description": "감자금액 달러로 최종 확정, 감자절차 개시 필요자료 작성. 월요일 미팅 회의 준비",
+      "billable": true
+    },
+    {
       "id": "mx5hq9acy58wz",
       "matterId": "msqr5wp2v6opg",
       "date": "2026-12-02",
