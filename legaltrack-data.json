@@ -4429,7 +4429,7 @@
       "id": "mwukcwu2u1sc8",
       "code": "SHANGHAI QINWANG/GEN/국내 자회사 설립",
       "name": "메타사이클 국내 자회사 설립 (Sam 왕레이)",
-      "client": "리원지에 사장",
+      "client": "秦望环保",
       "type": "fixed-f",
       "status": "active",
       "areas": [
@@ -4459,11 +4459,12 @@
       "billed_amount": null,
       "billed_cur": "KRW",
       "starred": false,
-      "driveLink": null,
-      "driveLinkLabel": null,
+      "driveLink": "",
+      "driveLinkLabel": "",
       "memo": "2026-11-24 Sam 왕레이 위챗으로 자회사 경영범위 전달. 메타사이클㈜(DaBen 100% 외투기업) 국내 운영 자회사 설립. 보수 금액은 김진구 팀장 견적 후 확정. 드라이브 폴더는 秦望环保 프로젝트 하위(자동 이동 방지 위해 driveLink 미입력): https://drive.google.com/drive/folders/1Gfoa2AY07CKD9GiQhTlwUv2NrbQKjg3Z",
       "clientId": "mqelsjk3ydxje",
-      "contactId": "mwukcwtsv3x55"
+      "contactId": "mwukcwtsv3x55",
+      "hold_from": null
     },
     {
       "id": "mwvudxjs82szx",
