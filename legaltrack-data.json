@@ -4636,7 +4636,7 @@
       "name": "중국 거주 한국인 거주자 판정 의견서 (킹앤우드 김청 소개)",
       "client": "킹앤우드",
       "type": "fixed-f",
-      "status": "prospect",
+      "status": "failed",
       "areas": [
         "조세"
       ],
@@ -4668,7 +4668,12 @@
       "driveLinkLabel": "사건 폴더",
       "memo": "2026-11-26 수임준비 등록. 킹앤우드 김청(金青) 소개, 고객은 한국 국적 개인(이름 미확인, 장기간 중국 거주, 소득 중국 본토·홍콩). 고객이 태평양과 협의 중이었다고 함(전언). 업적 배분 김정민:최용환 5:5. 보수: 최용환 2천만원 고정 가능 / 김정민이 고정 또는 fee cap 2천으로 초기 협의 예정 — 확정되면 수정. 다음 할 일: 보수안·범위(조약·CRS·대상연도) 정리, 김청 회신·유선 설명, Checklist 답변 수령 후 고객 사전 회의.",
       "clientId": "mvhwaqvr6vuda",
-      "contactId": null
+      "contactId": null,
+      "failed_date": "2026-12-04",
+      "fail_category": "의뢰인 내부 결정",
+      "fail_reason": "",
+      "fail_competitor": "",
+      "fail_memo": ""
     },
     {
       "id": "mx1g9ub5jg01e",
