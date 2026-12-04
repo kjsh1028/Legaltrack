@@ -4681,7 +4681,7 @@
       "name": "키움증권 증권업 부동산 NCR·투자한도 규제 개편 영향 검토 (이상만 팀장)",
       "client": "키움증권",
       "type": null,
-      "status": "prospect",
+      "status": "hold",
       "areas": [
         "투자금융",
         "규제"
@@ -4714,7 +4714,8 @@
       "driveLinkLabel": "사건 폴더",
       "memo": "2026-11-29 수임준비 등록. 이상만 팀장 카톡 2026-11-29, 질의사항 미수령. 자료: 고시 제2026-28호·세칙 별표5·금융위 보도자료 2건·키움 3팀 내부자료. 보수 유형 미정(청라 의견서처럼 Fixed Fee 여부 확인). 다음 할 일: 질의사항·용도·대상 딜·기한 확인.",
       "clientId": "mrd1j5juo3ywl",
-      "contactId": "mrd1iqrizpu0p"
+      "contactId": "mrd1iqrizpu0p",
+      "hold_from": "prospect"
     },
     {
       "id": "mx4f17b2cu1oi",
