@@ -3900,7 +3900,7 @@
     },
     {
       "id": "mw96h6spqe3tm",
-      "code": "PROJECT MILESTONE 엠케이전자 지분인수 입찰 (중국 매수인 측)",
+      "code": "춘양자본/M&A/엠케이전자 지분인수 입찰(매수인 측)",
       "name": "Project Milestone 엠케이전자 지분인수 입찰 (중국 매수인 측)",
       "client": "",
       "type": "time-b",
@@ -3909,7 +3909,7 @@
       "retainer_amount": null,
       "retainer_cur": "KRW",
       "rate": null,
-      "rate_cur": "KRW",
+      "rate_cur": "CNY",
       "cap_amount": null,
       "estimated_amount": null,
       "cap_cur": "KRW",
@@ -3934,7 +3934,8 @@
       "driveLinkLabel": "사건 폴더",
       "memo": "",
       "clientId": null,
-      "contactId": null
+      "contactId": null,
+      "hold_from": null
     },
     {
       "id": "mwa8xlhugzscr",
