@@ -3321,7 +3321,7 @@
       "name": "AKZONOBEL 노동분쟁 해고",
       "client": "",
       "type": "time-b",
-      "status": "prospect",
+      "status": "hold",
       "areas": [
         "노동"
       ],
@@ -3353,7 +3353,8 @@
       "driveLinkLabel": "사건 폴더",
       "memo": "사이나 소개",
       "clientId": null,
-      "contactId": null
+      "contactId": null,
+      "hold_from": "prospect"
     },
     {
       "id": "mvs139fpkog1d",
