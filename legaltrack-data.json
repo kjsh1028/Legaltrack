@@ -4717,7 +4717,7 @@
       "name": "메인스트리트 그룹 지배구조 개편 (박순우 대표)",
       "client": "MS 파트너스 (메인스트리트)",
       "type": null,
-      "status": "prospect",
+      "status": "hold",
       "areas": [
         "M&A"
       ],
@@ -4749,7 +4749,8 @@
       "driveLinkLabel": "사건 폴더",
       "memo": "2026-12-01 수임준비 등록. 박순우 대표 카톡 의뢰(12/1): MS 파트너스가 MS 인베스트먼트와의 거래로 MS 벤처스 51% 직접 보유하는 구조로 개편. 거래 디테일 수령 대기. 보수 유형 미정. 다음 할 일: 거래 방식·대가, 3사 등기·정관·주주명부, MS 벤처스 인허가 종류 확인.",
       "clientId": "mx4f17aiu0n64",
-      "contactId": "mx4f17ast4cso"
+      "contactId": "mx4f17ast4cso",
+      "hold_from": "prospect"
     },
     {
       "id": "mx5lkwdx0l5f1",
