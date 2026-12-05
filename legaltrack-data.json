@@ -1013,7 +1013,10 @@
       "memo": "",
       "clientId": null,
       "contactId": null,
-      "closed_date": "2026-09-30"
+      "closed_date": "2026-09-30",
+      "areas": [
+        "법인설립"
+      ]
     },
     {
       "id": "mrd1gkqdcxkap",
@@ -1091,7 +1094,10 @@
       "memo": "박재현 변호사 소개",
       "clientId": null,
       "contactId": "mrerwo2qpndpu",
-      "closed_date": "2026-11-19"
+      "closed_date": "2026-11-19",
+      "areas": [
+        "법인설립"
+      ]
     },
     {
       "id": "mrfs3ni2hu73t",
