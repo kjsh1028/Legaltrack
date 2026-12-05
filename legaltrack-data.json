@@ -4197,7 +4197,8 @@
       "type": "fixed-f",
       "status": "active",
       "areas": [
-        "일반자문"
+        "일반자문",
+        "법인설립"
       ],
       "retainer_amount": 8000,
       "retainer_cur": "USD",

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta name="app-version" content="2026112901">
+<meta name="app-version" content="2026120501">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
@@ -538,7 +538,7 @@ if('serviceWorker' in navigator){
 
 
 const CFG_KEY='lt_cfg_v7',LOCAL_KEY='lt_data_v7';
-const APP_VERSION='2026112901';
+const APP_VERSION='2026120501';
 let CFG={supaUrl:'',supaKey:'',usdKrw:1380,cnyKrw:190,ghToken:'',ghRepo:'kjsh1028/Legaltrack',ghBranch:'main',anthropicKey:'',driveSyncUrl:''};
 let D={matters:[],entries:[],payments:[],clients:[],contacts:[],todos:[],expenses:[],cardExpenses:[]};
 let curTab=0,timerObj=null,timerIv=null;
@@ -1151,6 +1151,14 @@ function renderMatterDetailLayer(){
       <div style="font-size:11px;color:var(--b);opacity:.7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${m.driveLink}</div>
     </div>
     <span style="font-size:16px;color:var(--b)">›</span>
+  </a>`:''}
+  ${(m.areas||[]).includes('법인설립')?`<a href="https://kjsh1028.github.io/incorp-guide/#lt-${encodeURIComponent(m.id)}" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:10px;background:#FFF7E6;border:1px solid #F5D28A;border-radius:12px;padding:13px 16px;margin-bottom:10px;text-decoration:none">
+    <span style="font-size:22px">🏢</span>
+    <div style="flex:1;min-width:0">
+      <div style="font-size:14px;font-weight:700;color:#8A5A00">법인 설립 가이드에서 진행 보기</div>
+      <div style="font-size:11px;color:#8A5A00;opacity:.75">절차·서류·진행 보고 (없으면 새 사건으로 가져오기)</div>
+    </div>
+    <span style="font-size:16px;color:#8A5A00">›</span>
   </a>`:''}
   ${m.memo?`<div style="background:var(--bg2,#F8F9FA);border:1px solid var(--border);border-radius:12px;padding:13px 16px;margin-bottom:10px">
     <div style="font-size:12px;font-weight:700;color:var(--text2);margin-bottom:6px">📝 메모</div>
