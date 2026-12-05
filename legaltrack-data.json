@@ -2910,7 +2910,7 @@
       "name": "큐에이아이/GEN/양자서버구매계약",
       "client": "",
       "type": "fixed-f",
-      "status": "active",
+      "status": "closed",
       "retainer_amount": null,
       "retainer_cur": "KRW",
       "rate": null,
@@ -2943,7 +2943,8 @@
       "areas": [
         "계약자문"
       ],
-      "hold_from": null
+      "hold_from": null,
+      "closed_date": "2026-12-05"
     },
     {
       "id": "muuu9it7pfuuw",
