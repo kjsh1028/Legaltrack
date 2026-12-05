@@ -2911,7 +2911,7 @@
       "client": "",
       "type": "fixed-f",
       "status": "active",
-      "retainer_amount": 5000000,
+      "retainer_amount": null,
       "retainer_cur": "KRW",
       "rate": null,
       "rate_cur": "KRW",
@@ -2942,7 +2942,8 @@
       "contactId": null,
       "areas": [
         "계약자문"
-      ]
+      ],
+      "hold_from": null
     },
     {
       "id": "muuu9it7pfuuw",
