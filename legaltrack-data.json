@@ -4358,7 +4358,7 @@
       "name": "키움증권 가산 데이터센터 SOC 해당성 법률의견서 (구조화금융2팀 윤영빈)",
       "client": "키움증권",
       "type": "fixed-f",
-      "status": "active",
+      "status": "closed",
       "areas": [
         "투자금융"
       ],
@@ -4390,7 +4390,8 @@
       "driveLinkLabel": "사건 폴더",
       "memo": "청라 의견서(2026-11-06)와 거의 동일. 2026-11-24 윤영빈 과장 요청. 확인 필요: 키움 참여 구조, 사용승인서·건축물대장, 보수 계약 상대방, VAT 별도 여부",
       "clientId": "mrd1j5juo3ywl",
-      "contactId": "mwu54b0k779jz"
+      "contactId": "mwu54b0k779jz",
+      "closed_date": "2026-12-05"
     },
     {
       "id": "mwu5alt73dakn",
