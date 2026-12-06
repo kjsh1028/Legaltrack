@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta name="app-version" content="2026120603">
+<meta name="app-version" content="2026120604">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
@@ -579,7 +579,7 @@ if('serviceWorker' in navigator){
 
 
 const CFG_KEY='lt_cfg_v7',LOCAL_KEY='lt_data_v7';
-const APP_VERSION='2026120603';
+const APP_VERSION='2026120604';
 let CFG={supaUrl:'',supaKey:'',usdKrw:1380,cnyKrw:190,ghToken:'',ghRepo:'kjsh1028/Legaltrack',ghBranch:'main',anthropicKey:'',driveSyncUrl:''};
 let D={matters:[],entries:[],payments:[],clients:[],contacts:[],todos:[],expenses:[],cardExpenses:[]};
 let curTab=0,timerObj=null,timerIv=null;
@@ -691,7 +691,15 @@ function queueDriveSync(m){
   if(!CFG.driveSyncUrl||!m||!m.driveLink||!m.status)return;
   const g=/folders\/([\w-]+)/.exec(m.driveLink)||/[?&]id=([\w-]+)/.exec(m.driveLink);
   if(!g)return;
-  _driveQ=_driveQ.filter(x=>x.f!==g[1]);_driveQ.push({f:g[1],s:m.status});
+  // 같은 폴더를 여러 사건이 쓰면 가장 살아 있는 상태를 따른다(진행중>수임준비>보류>클로징>수임실패, 2026-12-06)
+  const st=folderStatus(g[1],m.status);
+  _driveQ=_driveQ.filter(x=>x.f!==g[1]);_driveQ.push({f:g[1],s:st});
+}
+const FOLDER_STATUS_RANK=['active','prospect','hold','closed','failed'];
+function folderStatus(fid,fallback){
+  const sts=(D.matters||[]).filter(x=>x.driveLink&&x.driveLink.indexOf(fid)>=0&&FOLDER_STATUS_RANK.includes(x.status)).map(x=>x.status);
+  if(!sts.length)return fallback;
+  return FOLDER_STATUS_RANK.find(s=>sts.includes(s));
 }
 async function flushDriveSync(){
   if(!CFG.driveSyncUrl||!_driveQ.length)return;

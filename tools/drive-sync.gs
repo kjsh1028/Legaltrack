@@ -20,7 +20,7 @@
  *  - 폴더 이름은 바꾸지 않고 위치만 옮긴다.
  *  - 지금 아래 5개 상태 폴더 중 한 곳에 있는 폴더만 옮긴다 (다른 곳의 폴더는 건드리지 않음).
  *  - 웹 앱은 비밀 키가 맞을 때만 동작한다.
- *  - 하루 1회 점검에서 같은 폴더에 상태가 다른 사건이 연결되어 있으면 옮기지 않고 기록만 남긴다.
+ *  - 같은 폴더에 상태가 다른 사건이 연결되어 있으면 진행중>수임준비>보류>클로징>수임실패 순으로 앞선 상태를 따른다.
  *  - 옮긴 내역은 「율촌 사건」 폴더의 '_LegalTrack 동기화 기록' 시트에 남는다.
  *
  * 4) 문서 목록(읽기 전용): 앱의 사건 상세 「문서」 탭이 ?op=list&folder=폴더ID 로 부르면
@@ -130,11 +130,14 @@ function syncLegalTrackFolders() {
     const list = byFolder[folderId];
     const targets = [...new Set(list.map(x => x.target))];
     const names = list.map(x => x.name).join(' / ');
+    let target = targets[0];
     if (targets.length > 1) {
-      rows.push(['건너뜀', names, '', '같은 폴더에 상태가 다른 사건이 연결됨: ' + list.map(x => x.status).join(', ')]);
-      return;
+      // 같은 폴더를 여러 사건이 쓰면 가장 살아 있는 상태를 따른다 (2026-12-06, 앱 folderStatus 와 같은 순서)
+      const rank = ['active', 'prospect', 'hold', 'closed', 'failed'];
+      const st = rank.find(s => list.some(x => x.status === s));
+      target = STATUS_FOLDERS[st];
     }
-    const r = moveIfNeeded_(folderId, targets[0]);
+    const r = moveIfNeeded_(folderId, target);
     if (r) rows.push(['이동(정기)', names, r.folderName, '→ ' + r.destName]);
   });
   if (rows.length) log_(rows);
