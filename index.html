@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta name="app-version" content="2026120601">
+<meta name="app-version" content="2026120602">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
@@ -263,6 +263,15 @@ html,body{height:100%;background:var(--bg);
 .md-full{font-size:14px;line-height:1.6;white-space:pre-wrap;color:var(--text1)}
 .md-meta{font-size:12px;color:var(--text3);margin:6px 0 8px}
 .md-edit{border:1px solid var(--border);background:var(--white);color:var(--text1);border-radius:8px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+.md-q{width:100%;box-sizing:border-box;border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:15px;margin:0 0 8px;background:var(--white);color:var(--text1);font-family:inherit}
+.md-sub{font-size:13px;font-weight:700;color:var(--text2);margin:8px 2px 6px}.md-sub span{color:var(--text3);font-weight:600;margin-left:4px}
+.md-star-sec>summary{color:var(--o,#b45309)}
+.md-star{flex:none;width:36px;height:40px;border:none;background:transparent;font-size:20px;color:var(--text3);cursor:pointer;padding:0}
+.md-star.on{color:#f59e0b}
+.md-pick{display:flex;flex-wrap:wrap;gap:6px;padding:8px 14px 12px;border-bottom:1px solid var(--border);background:var(--bg2,#F8F9FA)}
+.md-pick[hidden]{display:none}
+.md-pick button{border:1px solid var(--border);background:var(--white);color:var(--text1);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+.md-pick button.on{border-color:#f59e0b;background:#FEF3C7;color:#92400E}
 .md-dhead{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--text2);font-weight:600;margin:0 2px 6px}
 .md-doc{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 14px;border-bottom:1px solid var(--border)}
 .md-doc:last-child{border-bottom:none}
@@ -570,7 +579,7 @@ if('serviceWorker' in navigator){
 
 
 const CFG_KEY='lt_cfg_v7',LOCAL_KEY='lt_data_v7';
-const APP_VERSION='2026120601';
+const APP_VERSION='2026120602';
 let CFG={supaUrl:'',supaKey:'',usdKrw:1380,cnyKrw:190,ghToken:'',ghRepo:'kjsh1028/Legaltrack',ghBranch:'main',anthropicKey:'',driveSyncUrl:''};
 let D={matters:[],entries:[],payments:[],clients:[],contacts:[],todos:[],expenses:[],cardExpenses:[]};
 let curTab=0,timerObj=null,timerIv=null;
@@ -1155,6 +1164,17 @@ async function mdLoadDocs(m,force){
 }
 function mdDocIcon(f){const n=(f.name||'').toLowerCase(),t=f.mime||'';
   if(/pdf$/.test(n)||/pdf/.test(t))return'📕';if(/docx?$/.test(n)||/document/.test(t))return'📄';if(/xlsx?$/.test(n)||/sheet/.test(t))return'📊';if(/pptx?$/.test(n)||/presentation/.test(t))return'📽';if(/(png|jpe?g|heic)$/.test(n)||/image/.test(t))return'🖼';return'📎';}
+/* 문서 꼬리표: 파일 「설명」 첫 줄 「#최신본|#보냄|#받음 · 날짜 · 메모」. Claude가 저장할 때 붙이고, 앱의 ☆로 붙이거나 뺀다 */
+const DTAGS=[['최신본','📝','내가 만든 최신본'],['보냄','📤','고객에게 보낸 것'],['받음','📥','고객·상대방이 보낸 자료']];
+function mdTag(f){const g=/^#(최신본|보냄|받음)[ ·]*([^\n]*)/.exec(f.desc||'');return g?{t:g[1],x:g[2].trim()}:null;}
+function mdBase(n){return String(n||'').replace(/\.[^.]+$/,'').replace(/(v\d+|\d{6}(-\d+)?|\d{8}|\(\d+\)|\d+차|초안|수정본?|최종본?|clean|redline|비교본|마크업)/gi,'').replace(/[\s_\-·.()\[\]]+/g,'').toLowerCase();}
+const _docQ={};
+function mdDocRow(f,showPath){
+  const tg=mdTag(f),sub=[tg&&/^\d{4}-\d{2}-\d{2}/.test(tg.x)?tg.x:(f.mod||'')+(tg&&tg.x?' · '+tg.x:'')];
+  if(showPath&&f.path)sub.push(f.path);else if(!showPath&&f.path&&f.path.includes(' / '))sub.push(f.path.split(' / ').slice(1).join(' / '));
+  return`<div class="md-doc" data-n="${escH(String(f.name||'').toLowerCase())}" data-fid="${escH(f.id||'')}"><span class="md-di">${mdDocIcon(f)}</span><div class="md-dn" onclick="this.classList.toggle('open')"><b>${escH(f.name)}</b><small>${escH(sub.filter(Boolean).join(' · '))}</small></div><button type="button" class="md-star${tg?' on':''}" data-dstar="1" aria-label="주요 문서 표시">${tg?'★':'☆'}</button><a class="md-lnk" href="${escH(f.url)}" target="_blank" rel="noopener" aria-label="드라이브에서 열기">🔗</a></div>
+  <div class="md-pick" hidden>${DTAGS.map(([t,i])=>`<button type="button" data-dtag="${t}" class="${tg&&tg.t===t?'on':''}">${i} ${t}</button>`).join('')}${tg?'<button type="button" data-dtag="없음">✕ 표시 빼기</button>':''}</div>`;
+}
 function mdDocsHTML(m){
   if(!m.driveLink)return'<div class="md-empty">사건 폴더가 연결되어 있지 않습니다. ✏️ 수정에서 구글 드라이브 링크를 넣어 주세요.</div>';
   if(!mdFolderId(m))return'<div class="md-empty">사건 폴더 링크가 폴더 주소가 아닙니다(…/folders/… 형식이어야 합니다).</div>';
@@ -1164,15 +1184,61 @@ function mdDocsHTML(m){
   const head=`<div class="md-dhead"><span>${c.files?`문서 ${c.files.length}건${c.skipped?` · 구버전 폴더 ${c.skipped}개 제외`:''}`:''}</span><button type="button" class="md-edit" onclick="mdLoadDocs(D.matters.find(x=>x.id==='${m.id}'),true);renderContent()">↻ 새로 고침</button></div>`;
   if(c.err)return head+`<div class="md-empty" style="color:var(--r)">${escH(c.err)}</div>`;
   if(!c.files.length)return head+'<div class="md-empty">폴더에 문서가 없습니다.</div>';
+  const q=_docQ[m.id]||'';
+  if(q)setTimeout(()=>{const i=document.querySelector('.md-q');if(i)mdDocFilter(i);},0);
+  const tagged=c.files.filter(mdTag);
+  const tkey=f=>{const t=mdTag(f);return(/^\d{4}-\d{2}-\d{2}/.test(t.x)?t.x.slice(0,10):'')||f.mod||'';};
+  const star=`<details class="md-month md-star-sec" open data-o="1"><summary><span>★ 주요 문서</span><span class="md-mt">${tagged.length}</span></summary>${tagged.length?DTAGS.map(([t,i,l])=>{const fs=tagged.filter(f=>mdTag(f).t===t).sort((a,b)=>tkey(b).localeCompare(tkey(a)));return fs.length?`<div class="md-sub">${i} ${l} <span>${fs.length}</span></div><div class="entry-list">${fs.map(f=>mdDocRow(f,true)).join('')}</div>`:'';}).join(''):'<div class="md-empty">아직 표시한 문서가 없습니다. Claude가 사건 폴더에 저장하는 최종본·받은 자료는 자동으로 표시되고, 아래 목록의 ☆로 직접 붙일 수도 있습니다.</div>'}</details>`;
   const by={},order=[];
   c.files.forEach(f=>{const k=(f.path||'').split(' / ')[0]||'';if(!(k in by)){by[k]=[];order.push(k);}by[k].push(f);});
   order.sort((a,b)=>a===''?-1:b===''?1:a.localeCompare(b,'ko'));
-  return head+order.map(k=>{
+  const op=k=>c.files.length<=15||k==='';
+  return`<div class="md-docs" data-mid="${m.id}">`+head+`<input class="md-q" type="search" placeholder="🔎 문서 이름 검색" value="${escH(q)}" oninput="mdDocFilter(this)">`+star+order.map(k=>{
     const fs=by[k].sort((a,b)=>String(b.mod).localeCompare(String(a.mod)));
-    return`<details class="md-month"${c.files.length<=15||k===''?' open':''}><summary><span>📁 ${k?escH(k):'폴더 바로 아래'}</span><span class="md-mt">${fs.length}</span></summary>
-    <div class="entry-list">${fs.map(f=>`<div class="md-doc"><span class="md-di">${mdDocIcon(f)}</span><div class="md-dn" onclick="this.classList.toggle('open')"><b>${escH(f.name)}</b><small>${escH(f.mod||'')}${f.path&&f.path.includes(' / ')?' · '+escH(f.path.split(' / ').slice(1).join(' / ')):''}</small></div><a class="md-lnk" href="${escH(f.url)}" target="_blank" rel="noopener" aria-label="드라이브에서 열기">🔗</a></div>`).join('')}</div></details>`;
-  }).join('')+(c.more?'<div class="md-empty">문서가 많아 400건까지만 보여 줍니다.</div>':'');
+    return`<details class="md-month"${op(k)?' open data-o="1"':''}><summary><span>📁 ${k?escH(k):'폴더 바로 아래'}</span><span class="md-mt">${fs.length}</span></summary>
+    <div class="entry-list">${fs.map(f=>mdDocRow(f,false)).join('')}</div></details>`;
+  }).join('')+(c.more?'<div class="md-empty">문서가 많아 400건까지만 보여 줍니다.</div>':'')+'</div>';
 }
+/* 검색: 다시 그리지 않고 줄만 숨긴다(입력 중 글자판이 닫히지 않게) */
+function mdDocFilter(inp){
+  const w=inp.closest('.md-docs');if(!w)return;const q=inp.value.trim().toLowerCase();_docQ[w.dataset.mid]=inp.value;
+  w.querySelectorAll('.md-pick').forEach(p=>p.hidden=true);
+  w.querySelectorAll('details.md-month').forEach(d=>{
+    let n=0;d.querySelectorAll('.md-doc').forEach(r=>{const ok=!q||r.dataset.n.includes(q);r.style.display=ok?'':'none';if(ok)n++;});
+    d.querySelectorAll('.md-sub').forEach(h=>{let x=h.nextElementSibling,k=0;if(x)x.querySelectorAll('.md-doc').forEach(r=>{if(r.style.display!=='none')k++;});h.style.display=k?'':'none';if(x)x.style.display=k?'':'none';});
+    if(q){d.style.display=n?'':'none';d.open=n>0;}else{d.style.display='';d.open=d.dataset.o==='1';}
+  });
+}
+async function mdTagCall(fid,tag,note){
+  const sep=CFG.driveSyncUrl.includes('?')?'&':'?';
+  const r=await fetch(CFG.driveSyncUrl+sep+'op=tag&file='+encodeURIComponent(fid)+'&tag='+encodeURIComponent(tag)+(note?'&note='+encodeURIComponent(note):''));
+  const j=await r.json();
+  if(j.error)throw Error(j.error);
+  if(!('tagged' in j))throw Error('드라이브 스크립트를 새 버전으로 다시 배포해 주세요(꼬리표 기능).');
+  return j;
+}
+async function mdSetTag(mid,fid,tag){
+  const c=_docs[mid];if(!c||!c.files)return;
+  const f=c.files.find(x=>x.id===fid);
+  if(!f||!fid){alert('드라이브 스크립트를 새 버전으로 다시 배포한 뒤 ↻ 새로 고침을 눌러 주세요.');return;}
+  const y=window.scrollY;
+  try{
+    const j=await mdTagCall(fid,tag);f.desc=j.desc;
+    if(tag==='최신본'){
+      const b=mdBase(f.name),old=b.length>=3?c.files.filter(x=>x!==f&&mdTag(x)&&mdTag(x).t==='최신본'&&mdBase(x.name)===b):[];
+      if(old.length&&confirm('같은 문서의 이전 차수에서 「최신본」 표시를 뺄까요?\n\n'+old.map(x=>'· '+x.name).join('\n'))){
+        for(const x of old){const k=await mdTagCall(x.id,'없음');x.desc=k.desc;}
+      }
+    }
+  }catch(e){alert('표시하지 못했습니다: '+e.message);}
+  renderContent();window.scrollTo(0,y);
+}
+document.addEventListener('click',e=>{
+  const st=e.target.closest('[data-dstar]');
+  if(st){const p=st.closest('.md-doc').nextElementSibling;if(p&&p.classList.contains('md-pick'))p.hidden=!p.hidden;return;}
+  const tb=e.target.closest('[data-dtag]');
+  if(tb){const p=tb.closest('.md-pick'),row=p.previousElementSibling,w=tb.closest('.md-docs');p.querySelectorAll('button').forEach(x=>x.disabled=true);tb.textContent='저장 중…';mdSetTag(w.dataset.mid,row.dataset.fid,tb.dataset.dtag);}
+});
 /* Layer: Matter 상세 */
 function renderMatterDetailLayer(){
   const m=D.matters.find(x=>x.id===_selectedMatterId);

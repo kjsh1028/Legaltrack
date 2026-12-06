@@ -26,6 +26,9 @@
  *    그 사건 폴더 안 파일 이름·링크·수정일을 돌려준다. 「구버전」이 이름에 들어간 폴더는 건너뛴다.
  *    「율촌 사건」 폴더 아래에 있는 폴더만 읽고, 파일을 옮기거나 바꾸지 않는다.
  *    이 기능을 처음 쓸 때는 배포 → 배포 관리 → 연필(수정) → 버전: 새 버전 → 배포 (주소는 그대로).
+ * 5) 문서 꼬리표: ?op=tag&file=파일ID&tag=최신본|보냄|받음|없음&note=메모 → 파일 「설명」 첫 줄에
+ *    「#보냄 · 2026-12-06 · 메모」를 적거나 뺀다. 파일 이름·내용·위치는 바꾸지 않는다. 「율촌 사건」 아래 파일만.
+ *    작업함(drive-ops.json)의 {"op":"tag","target":"파일ID","tag":"받음","note":"…"} 도 같은 일을 한다.
  */
 
 const DATA_URL = 'https://raw.githubusercontent.com/kjsh1028/Legaltrack/main/legaltrack-data.json';
@@ -84,6 +87,7 @@ function doGet(e) {
   const p = (e && e.parameter) || {};
   if (p.key !== getKey_()) return json_({ error: '키가 맞지 않습니다' });
   if (p.op === 'list') return json_(listFolder_(p.folder));
+  if (p.op === 'tag') return json_(tagFile_(p.file, p.tag, p.note));
   const moved = [], rows = [];
   String(p.items || '').split(',').filter(Boolean).forEach(it => {
     const [folderId, status] = it.split(':');
@@ -149,6 +153,38 @@ function underRoot_(folder) {
   return false;
 }
 
+/* ── 5) 문서 꼬리표 (파일 설명 첫 줄) ── */
+const TAGS = ['최신본', '보냄', '받음'];
+const TAG_LINE = /^#(최신본|보냄|받음)[^\n]*\n?/;
+
+function fileUnderRoot_(file) {
+  const ps = file.getParents();
+  while (ps.hasNext()) {
+    const p = ps.next();
+    if (p.getId() === ROOT_FOLDER_ID || underRoot_(p)) return true;
+  }
+  return false;
+}
+
+function tagFile_(id, tag, note) {
+  if (!id || !/^[\w-]+$/.test(id)) return { error: '파일 ID가 없습니다' };
+  if (tag !== '없음' && TAGS.indexOf(tag) < 0) return { error: '알 수 없는 꼬리표: ' + tag };
+  let f;
+  try { f = DriveApp.getFileById(id); } catch (e) { return { error: '파일을 열 수 없습니다' }; }
+  if (f.isTrashed()) return { error: '휴지통에 있는 파일입니다' };
+  if (!fileUnderRoot_(f)) return { error: '「율촌 사건」 폴더 밖의 파일은 바꾸지 않습니다' };
+  const rest = String(f.getDescription() || '').replace(TAG_LINE, '');
+  let line = '';
+  if (tag !== '없음') {
+    const today = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd');
+    note = String(note || '').replace(/[\r\n]+/g, ' ').trim().slice(0, 120);
+    line = '#' + tag + ' · ' + (/^\d{4}-\d{2}-\d{2}/.test(note) ? note : today + (note ? ' · ' + note : ''));
+  }
+  const desc = line ? line + (rest ? '\n' + rest : '') : rest;
+  f.setDescription(desc);
+  return { ok: true, tagged: tag, id: id, desc: desc };
+}
+
 function listFolder_(id) {
   id = folderIdOf_(id) || id;
   if (!id || !/^[\w-]+$/.test(id)) return { error: '폴더 주소가 없습니다' };
@@ -163,7 +199,7 @@ function listFolder_(id) {
     while (fs.hasNext() && files.length < MAX) {
       const f = fs.next();
       if (f.isTrashed()) continue;
-      files.push({ name: f.getName(), url: f.getUrl(), path: path, mod: Utilities.formatDate(f.getLastUpdated(), 'Asia/Seoul', 'yyyy-MM-dd'), mime: f.getMimeType() });
+      files.push({ id: f.getId(), name: f.getName(), url: f.getUrl(), path: path, mod: Utilities.formatDate(f.getLastUpdated(), 'Asia/Seoul', 'yyyy-MM-dd'), mime: f.getMimeType(), desc: String(f.getDescription() || '').slice(0, 300) });
     }
     if (depth >= 4) return;
     const ds = folder.getFolders();
@@ -224,7 +260,9 @@ function log_(rows) {
  *   {"id":"고유번호", "op":"mkdir",  "parent":"폴더ID", "name":"새 폴더 이름"},
  *   {"id":"고유번호", "op":"move",   "target":"파일/폴더ID", "to":"폴더ID", "name":"(선택) 새 이름"},
  *   {"id":"고유번호", "op":"rename", "target":"파일/폴더ID", "name":"새 이름"},
- *   {"id":"고유번호", "op":"trash",  "target":"파일/폴더ID"} ]}
+ *   {"id":"고유번호", "op":"trash",  "target":"파일/폴더ID"},
+ *   {"id":"고유번호", "op":"tag",    "target":"파일ID", "tag":"최신본|보냄|받음|없음", "note":"(선택) 날짜·보낸 쪽·한 줄 내용"} ]}
+ * 공개 저장소이므로 작업함에는 파일 이름을 적지 않는다(ID와 꼬리표만).
  * 한 번 실행한 id는 다시 실행하지 않는다. 결과는 '_LegalTrack 동기화 기록' 시트에 남는다.
  * 안전장치: 본인 소유 항목만 다루고, 지우기는 휴지통 보내기만 한다.
  */
@@ -268,6 +306,10 @@ function item_(id) {
 }
 
 function doOp_(o, me) {
+  if (o.op === 'tag') {
+    const r = tagFile_(o.target, o.tag, o.note);
+    return r.error ? ['건너뜀', o.id + ' 꼬리표', r.error] : ['꼬리표', o.id + ' ' + o.target, '#' + o.tag + (o.note ? ' · ' + o.note : '')];
+  }
   if (o.op === 'mkdir') {
     const parent = DriveApp.getFolderById(o.parent);
     const it = parent.getFoldersByName(o.name);
