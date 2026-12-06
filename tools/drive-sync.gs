@@ -8,6 +8,7 @@
  * 3) 드라이브 정리 작업함: 매일 새벽 3시 40분(상해 시간)에 GitHub의 tools/drive-ops.json을 읽어,
  *    아직 안 한 작업(폴더 만들기·옮기기·이름 바꾸기·휴지통)을 실행한다. 바로 반영하려면 runDriveOps를 직접 실행.
  *    휴지통은 30일 안에 되살릴 수 있고, 영구 삭제는 하지 않는다. (2)의 '이름은 바꾸지 않음' 원칙은 자동 정리에만 해당)
+ *    한 번에 4분 30초까지만 처리하고, 남은 작업은 1분 뒤 자동으로 이어서 실행한다(2026-12-06 개정).
  *
  * 설치 순서
  *  ① setup 실행 → 권한 허용 (하루 1회 예약 등록 + 비밀 키 생성 + 1회 전체 정리)
@@ -26,6 +27,10 @@
  *    그 사건 폴더 안 파일 이름·링크·수정일을 돌려준다. 「구버전」이 이름에 들어간 폴더는 건너뛴다.
  *    「율촌 사건」 폴더 아래에 있는 폴더만 읽고, 파일을 옮기거나 바꾸지 않는다.
  *    이 기능을 처음 쓸 때는 배포 → 배포 관리 → 연필(수정) → 버전: 새 버전 → 배포 (주소는 그대로).
+ * 6) 송수신 기록(2026-12-06): 매일 새벽 4시 10분(상해)에 수임준비·진행 중 사건 폴더를 돌며, 같은 문서의
+ *    꼬리표 붙은 판이 여러 개면 가장 최근 판만 제자리에 두고, 밀려난 #보냄·#받음 판은 사건 폴더의
+ *    「90_송수신 기록/YYMMDD 보냄|받음」 폴더로 옮긴다(꼬리표·이름은 그대로). 밀려난 #최신본 표시는 뺀다.
+ *    꼬리표 없는 파일은 건드리지 않는다. 미리 보기만 하려면 archivePreview 실행(옮기지 않고 기록 시트에만 남김).
  * 5) 문서 꼬리표: ?op=tag&file=파일ID&tag=최신본|보냄|받음|없음&note=메모 → 파일 「설명」 첫 줄에
  *    「#보냄 · 2026-12-06 · 메모」를 적거나 뺀다. 파일 이름·내용·위치는 바꾸지 않는다. 「율촌 사건」 아래 파일만.
  *    작업함(drive-ops.json)의 {"op":"tag","target":"파일ID","tag":"받음","note":"…"} 도 같은 일을 한다.
@@ -52,6 +57,8 @@ function setup() {
     .everyDays(1).atHour(3).inTimezone('Asia/Shanghai').create();
   ScriptApp.newTrigger('runDriveOps').timeBased()
     .everyDays(1).atHour(3).nearMinute(40).inTimezone('Asia/Shanghai').create();
+  ScriptApp.newTrigger('archiveSentRecv').timeBased()
+    .everyDays(1).atHour(4).nearMinute(10).inTimezone('Asia/Shanghai').create();
   getKey_();
   syncLegalTrackFolders();
   runDriveOps();
@@ -59,7 +66,7 @@ function setup() {
 
 function removeTriggers() {
   ScriptApp.getProjectTriggers()
-    .filter(t => t.getHandlerFunction() === 'syncLegalTrackFolders' || t.getHandlerFunction() === 'runDriveOps')
+    .filter(t => ['syncLegalTrackFolders', 'runDriveOps', 'continueDriveOps', 'archiveSentRecv', 'continueArchive'].indexOf(t.getHandlerFunction()) >= 0)
     .forEach(t => ScriptApp.deleteTrigger(t));
 }
 
@@ -193,7 +200,7 @@ function listFolder_(id) {
   if (root.isTrashed()) return { error: '휴지통에 있는 폴더입니다' };
   if (!underRoot_(root)) return { error: '「율촌 사건」 폴더 밖의 폴더는 읽지 않습니다' };
   const files = [], MAX = 400;
-  let skipped = 0;
+  let skipped = 0, archiveUrl = '';
   (function walk(folder, path, depth) {
     const fs = folder.getFiles();
     while (fs.hasNext() && files.length < MAX) {
@@ -206,11 +213,129 @@ function listFolder_(id) {
     while (ds.hasNext() && files.length < MAX) {
       const d = ds.next();
       if (d.isTrashed()) continue;
-      if (/구버전/.test(d.getName())) { skipped++; continue; }
+      if (SKIP_LIST.test(d.getName())) {
+        skipped++;
+        if (depth === 0 && ARCHIVE_RE.test(d.getName())) archiveUrl = d.getUrl();
+        continue;
+      }
       walk(d, path ? path + ' / ' + d.getName() : d.getName(), depth + 1);
     }
   })(root, '', 0);
-  return { ok: true, folder: root.getName(), url: root.getUrl(), files: files, skipped: skipped, more: files.length >= MAX };
+  return { ok: true, folder: root.getName(), url: root.getUrl(), files: files, skipped: skipped, archiveUrl: archiveUrl, more: files.length >= MAX };
+}
+
+/* ── 6) 송수신 기록 ── */
+const ARCHIVE_NAME = '90_송수신 기록';
+const ARCHIVE_RE = /송수신 기록/;
+const SKIP_LIST = /구버전|송수신 기록/;            // 앱 문서 목록에서 빼는 폴더
+const SKIP_WALK = /송수신 기록|세션 인계|00_업로드/; // 송수신 정리에서 들여다보지 않는 폴더
+
+/** 앱 mdBase 와 같은 규칙: 날짜·차수·보냄/받음 표시를 뺀 문서 이름 (index.html mdBase 와 함께 고칠 것) */
+function docBase_(n) {
+  return String(n || '').replace(/\.[^.]+$/, '')
+    .replace(/(v\d+|\d{6}(-\d+)?|\d{8}|\(\d+\)|\d+차|초안|수정본?|최종본?|clean|redline|비교본|마크업|보냄|받음)/gi, '')
+    .replace(/[\s_\-·.()\[\]]+/g, '').toLowerCase();
+}
+
+function archiveSentRecv() { archiveRun_(false); }
+function continueArchive() { archiveRun_(false); }
+/** 옮기지 않고 무엇을 옮길지만 기록 시트에 남긴다 */
+function archivePreview() { archiveRun_(true); }
+
+function archiveRun_(dry) {
+  const started = Date.now();
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(1000)) return;
+  const rows = [];
+  try {
+    ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'continueArchive').forEach(t => ScriptApp.deleteTrigger(t));
+    const res = UrlFetchApp.fetch(DATA_URL + '?t=' + Date.now(), { muteHttpExceptions: true });
+    if (res.getResponseCode() !== 200) { log_([['오류', '', '송수신 기록', 'GitHub 데이터 읽기 실패']]); return; }
+    const ids = [];
+    (JSON.parse(res.getContentText('UTF-8')).matters || []).forEach(m => {
+      if (m.status !== 'active' && m.status !== 'prospect') return;
+      const id = folderIdOf_(m.driveLink);
+      if (id && ids.indexOf(id) < 0) ids.push(id);
+    });
+    const props = PropertiesService.getScriptProperties();
+    const today = Utilities.formatDate(new Date(), 'Asia/Shanghai', 'yyyy-MM-dd') + (dry ? '-dry' : '');
+    let pos = props.getProperty('ARCHIVE_DAY') === today ? Number(props.getProperty('ARCHIVE_POS') || 0) : 0;
+    for (; pos < ids.length; pos++) {
+      if (Date.now() - started > OPS_TIME_LIMIT_MS) {
+        props.setProperty('ARCHIVE_DAY', today); props.setProperty('ARCHIVE_POS', String(pos));
+        if (!dry) ScriptApp.newTrigger('continueArchive').timeBased().after(60 * 1000).create();
+        rows.push(['중간 멈춤', '송수신 기록', (ids.length - pos) + '개 사건 폴더 남음' + (dry ? ' (미리 보기는 다시 실행)' : ' — 1분 뒤 이어서')]);
+        break;
+      }
+      try { rows.push(...archiveFolder_(ids[pos], dry)); }
+      catch (e) { rows.push(['오류', ids[pos], e.message]); }
+    }
+    if (pos >= ids.length) { props.setProperty('ARCHIVE_DAY', today); props.setProperty('ARCHIVE_POS', String(pos)); }
+    if (rows.length) log_(rows.map(r => [r[0], '', r[1], r[2]]));
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/** 사건 폴더 하나 정리. 기록 줄 배열을 돌려준다 */
+function archiveFolder_(caseId, dry) {
+  let root;
+  try { root = DriveApp.getFolderById(caseId); } catch (e) { return []; }
+  if (root.isTrashed() || !underRoot_(root)) return [];
+  const caseName = root.getName();
+  const tagged = [];
+  (function walk(folder, depth) {
+    const fs = folder.getFiles();
+    while (fs.hasNext()) {
+      const f = fs.next();
+      if (f.isTrashed()) continue;
+      const g = /^#(최신본|보냄|받음)[ ·]*(\d{4}-\d{2}-\d{2})?/.exec(String(f.getDescription() || ''));
+      if (!g) continue;
+      tagged.push({ f: f, tag: g[1], date: g[2] || Utilities.formatDate(f.getLastUpdated(), 'Asia/Shanghai', 'yyyy-MM-dd'),
+        mod: f.getLastUpdated().getTime(), base: docBase_(f.getName()) });
+    }
+    if (depth >= 5) return;
+    const ds = folder.getFolders();
+    while (ds.hasNext()) {
+      const d = ds.next();
+      if (d.isTrashed() || SKIP_WALK.test(d.getName())) continue;
+      walk(d, depth + 1);
+    }
+  })(root, 0);
+
+  const groups = {};
+  tagged.forEach(x => { if (x.base) (groups[x.base] = groups[x.base] || []).push(x); });
+  const rows = [];
+  let archive = null;
+  const sub = {};
+  Object.keys(groups).forEach(k => {
+    const g = groups[k];
+    if (g.length < 2) return;
+    g.sort((a, b) => b.date.localeCompare(a.date) || b.mod - a.mod);
+    g.slice(1).forEach(x => {
+      const name = x.f.getName();
+      if (x.tag === '최신본') {
+        if (!dry) x.f.setDescription(String(x.f.getDescription() || '').replace(TAG_LINE, ''));
+        rows.push([dry ? '미리 보기' : '최신본 표시 뺌', caseName + ' / ' + name, '더 최근 판: ' + g[0].f.getName()]);
+        return;
+      }
+      const folderName = x.date.slice(2).replace(/-/g, '') + ' ' + x.tag;
+      if (!dry) {
+        if (!archive) {
+          const it = root.getFoldersByName(ARCHIVE_NAME);
+          archive = it.hasNext() ? it.next() : root.createFolder(ARCHIVE_NAME);
+        }
+        if (!sub[folderName]) {
+          const it = archive.getFoldersByName(folderName);
+          sub[folderName] = it.hasNext() ? it.next() : archive.createFolder(folderName);
+        }
+        try { x.f.moveTo(sub[folderName]); }
+        catch (e) { rows.push(['오류', caseName + ' / ' + name, '옮기지 못함: ' + e.message]); return; }
+      }
+      rows.push([dry ? '미리 보기' : '송수신 보관', caseName + ' / ' + name, '→ ' + ARCHIVE_NAME + '/' + folderName + ' (최근 판: ' + g[0].f.getName() + ')']);
+    });
+  });
+  return rows;
 }
 
 /* ── 공통 ── */
@@ -251,7 +376,13 @@ function log_(rows) {
   }
   const sh = ss.getSheets()[0];
   const now = Utilities.formatDate(new Date(), 'Asia/Shanghai', 'yyyy-MM-dd HH:mm');
-  rows.forEach(r => sh.appendRow([now].concat(r)));
+  // 줄마다 appendRow 하면 수백 줄에서 몇 분이 걸린다 → 한 번에 쓴다 (2026-12-06)
+  const values = rows.map(r => {
+    const row = [now].concat(r).slice(0, 5);
+    while (row.length < 5) row.push('');
+    return row.map(v => String(v == null ? '' : v));
+  });
+  sh.getRange(sh.getLastRow() + 1, 1, values.length, 5).setValues(values);
 }
 
 
@@ -261,36 +392,53 @@ function log_(rows) {
  *   {"id":"고유번호", "op":"move",   "target":"파일/폴더ID", "to":"폴더ID", "name":"(선택) 새 이름"},
  *   {"id":"고유번호", "op":"rename", "target":"파일/폴더ID", "name":"새 이름"},
  *   {"id":"고유번호", "op":"trash",  "target":"파일/폴더ID"},
+ *   {"id":"고유번호", "op":"archive", "target":"사건 폴더ID", "dry":(선택) true} — 6) 송수신 정리를 그 사건만 바로
  *   {"id":"고유번호", "op":"tag",    "target":"파일ID", "tag":"최신본|보냄|받음|없음", "note":"(선택) 날짜·보낸 쪽·한 줄 내용"} ]}
  * 공개 저장소이므로 작업함에는 파일 이름을 적지 않는다(ID와 꼬리표만).
- * 한 번 실행한 id는 다시 실행하지 않는다. 결과는 '_LegalTrack 동기화 기록' 시트에 남는다.
+ * 한 번 실행한 id는 작업함에 남아 있는 동안 다시 실행하지 않는다(작업함에서 지운 id의 기록은 함께 지운다).
+ * 결과는 '_LegalTrack 동기화 기록' 시트에 남는다. 한 번에 100건 안팎으로 넣고, 실행이 확인되면 작업함을 비운다.
  * 안전장치: 본인 소유 항목만 다루고, 지우기는 휴지통 보내기만 한다.
  */
 const OPS_URL = 'https://raw.githubusercontent.com/kjsh1028/Legaltrack/main/tools/drive-ops.json';
 
+const OPS_TIME_LIMIT_MS = 270 * 1000; // 4분 30초 (Apps Script 한도 6분 전에 멈춤)
+const OPS_SAVE_EVERY = 25;             // 25건마다 실행 기록 저장 (강제 종료 대비)
+
 function runDriveOps() {
+  const started = Date.now();
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(1000)) return;
+  let rows = [], stoppedEarly = false, left = 0;
   try {
+    clearContinueTriggers_();
     const res = UrlFetchApp.fetch(OPS_URL + '?t=' + Date.now(), { muteHttpExceptions: true });
     if (res.getResponseCode() !== 200) { log_([['오류', '', 'drive-ops.json', 'HTTP ' + res.getResponseCode()]]); return; }
-    const ops = (JSON.parse(res.getContentText('UTF-8')).ops) || [];
+    const ops = ((JSON.parse(res.getContentText('UTF-8')).ops) || []).filter(o => o && o.id);
     const props = PropertiesService.getScriptProperties();
-    const done = JSON.parse(props.getProperty('DONE_OPS') || '[]');
+    // 실행 기록은 지금 작업함에 있는 id만 남긴다 → 500건 한도 없이도 기록이 커지지 않고,
+    // 작업함에 남아 있는 한 이미 한 일은 다시 하지 않는다 (2026-12-06)
+    const inOps = new Set(ops.map(o => o.id));
+    const done = new Set(loadDone_(props).filter(id => inOps.has(id)));
+    const todo = ops.filter(o => !done.has(o.id));
     const me = Session.getEffectiveUser().getEmail();
-    const rows = [];
-    ops.forEach(o => {
-      if (!o || !o.id || done.indexOf(o.id) >= 0) return;
+    let sinceSave = 0;
+    for (let i = 0; i < todo.length; i++) {
+      if (Date.now() - started > OPS_TIME_LIMIT_MS) { stoppedEarly = true; left = todo.length - i; break; }
+      const o = todo[i];
       try {
         rows.push(doOp_(o, me));
       } catch (e) {
         rows.push(['오류', o.id + ' ' + o.op, e.message]);
       }
-      done.push(o.id);
-    });
+      done.add(o.id);
+      if (++sinceSave >= OPS_SAVE_EVERY) { saveDone_(props, [...done]); sinceSave = 0; }
+    }
+    saveDone_(props, [...done]);
+    if (stoppedEarly) {
+      ScriptApp.newTrigger('continueDriveOps').timeBased().after(60 * 1000).create();
+      rows.push(['중간 멈춤', '작업함', '시간 한도 — 남은 ' + left + '건은 1분 뒤 이어서 실행']);
+    }
     if (rows.length) {
-      props.setProperty('DONE_OPS', JSON.stringify(done.slice(-500)));
-      rows.forEach(r => Logger.log(r.join(' | ')));
       // 기록 시트 열: 결과 | 사건 | 폴더 | 내용  (작업함은 사건 칸을 비운다)
       log_(rows.map(r => [r[0], '', r[1], r[2]]));
     } else {
@@ -301,6 +449,35 @@ function runDriveOps() {
   }
 }
 
+/** 시간 한도로 멈춘 뒤 1분 뒤에 한 번 불리는 이어 실행 */
+function continueDriveOps() {
+  runDriveOps();
+}
+
+function clearContinueTriggers_() {
+  ScriptApp.getProjectTriggers()
+    .filter(t => t.getHandlerFunction() === 'continueDriveOps')
+    .forEach(t => ScriptApp.deleteTrigger(t));
+}
+
+/** 실행 기록(DONE_OPS)을 속성 한 칸 9KB 한도에 걸리지 않게 여러 칸으로 나눠 저장·읽기 */
+function saveDone_(props, ids) {
+  const CHUNK = 300;
+  const old = Number(props.getProperty('DONE_OPS_N') || 0);
+  const n = Math.ceil(ids.length / CHUNK);
+  for (let k = 0; k < n; k++) props.setProperty('DONE_OPS_' + k, JSON.stringify(ids.slice(k * CHUNK, (k + 1) * CHUNK)));
+  for (let k = n; k < old; k++) props.deleteProperty('DONE_OPS_' + k);
+  props.setProperty('DONE_OPS_N', String(n));
+  props.deleteProperty('DONE_OPS'); // 옛 방식 칸 정리
+}
+
+function loadDone_(props) {
+  const n = Number(props.getProperty('DONE_OPS_N') || 0);
+  let ids = []; // 옛 방식 칸(DONE_OPS)은 읽지 않는다: 옛 스크립트가 모르는 작업으로 넘긴 것도 새 스크립트가 한 번 더 하게
+  for (let k = 0; k < n; k++) ids = ids.concat(JSON.parse(props.getProperty('DONE_OPS_' + k) || '[]'));
+  return ids;
+}
+
 function item_(id) {
   try { return DriveApp.getFolderById(id); } catch (e) { return DriveApp.getFileById(id); }
 }
@@ -309,6 +486,10 @@ function doOp_(o, me) {
   if (o.op === 'tag') {
     const r = tagFile_(o.target, o.tag, o.note);
     return r.error ? ['건너뜀', o.id + ' 꼬리표', r.error] : ['꼬리표', o.id + ' ' + o.target, '#' + o.tag + (o.note ? ' · ' + o.note : '')];
+  }
+  if (o.op === 'archive') {
+    const r = archiveFolder_(o.target, !!o.dry);
+    return ['송수신 정리', o.id + ' ' + o.target, r.length + '건' + (r.length ? ' — ' + r.map(x => x[1]).join(' / ').slice(0, 400) : '')];
   }
   if (o.op === 'mkdir') {
     const parent = DriveApp.getFolderById(o.parent);

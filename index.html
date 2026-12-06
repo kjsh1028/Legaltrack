@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta name="app-version" content="2026120602">
+<meta name="app-version" content="2026120603">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
@@ -579,7 +579,7 @@ if('serviceWorker' in navigator){
 
 
 const CFG_KEY='lt_cfg_v7',LOCAL_KEY='lt_data_v7';
-const APP_VERSION='2026120602';
+const APP_VERSION='2026120603';
 let CFG={supaUrl:'',supaKey:'',usdKrw:1380,cnyKrw:190,ghToken:'',ghRepo:'kjsh1028/Legaltrack',ghBranch:'main',anthropicKey:'',driveSyncUrl:''};
 let D={matters:[],entries:[],payments:[],clients:[],contacts:[],todos:[],expenses:[],cardExpenses:[]};
 let curTab=0,timerObj=null,timerIv=null;
@@ -1158,7 +1158,7 @@ async function mdLoadDocs(m,force){
     const j=await r.json();
     if(j.error)_docs[m.id]={err:j.error};
     else if(!j.files)_docs[m.id]={err:'스크립트가 문서 목록을 아직 지원하지 않습니다. 새 버전으로 다시 배포해 주세요.'};
-    else _docs[m.id]={files:j.files,skipped:j.skipped||0,more:j.more,at:new Date()};
+    else _docs[m.id]={files:j.files,skipped:j.skipped||0,archiveUrl:j.archiveUrl||'',more:j.more,at:new Date()};
   }catch(e){_docs[m.id]={err:'불러오지 못했습니다: '+String(e.message||e).slice(0,60)};}
   if(curLayer==='matter_detail'&&_selectedMatterId===m.id&&_mdTab==='docs')renderContent();
 }
@@ -1167,10 +1167,11 @@ function mdDocIcon(f){const n=(f.name||'').toLowerCase(),t=f.mime||'';
 /* 문서 꼬리표: 파일 「설명」 첫 줄 「#최신본|#보냄|#받음 · 날짜 · 메모」. Claude가 저장할 때 붙이고, 앱의 ☆로 붙이거나 뺀다 */
 const DTAGS=[['최신본','📝','내가 만든 최신본'],['보냄','📤','고객에게 보낸 것'],['받음','📥','고객·상대방이 보낸 자료']];
 function mdTag(f){const g=/^#(최신본|보냄|받음)[ ·]*([^\n]*)/.exec(f.desc||'');return g?{t:g[1],x:g[2].trim()}:null;}
-function mdBase(n){return String(n||'').replace(/\.[^.]+$/,'').replace(/(v\d+|\d{6}(-\d+)?|\d{8}|\(\d+\)|\d+차|초안|수정본?|최종본?|clean|redline|비교본|마크업)/gi,'').replace(/[\s_\-·.()\[\]]+/g,'').toLowerCase();}
+function mdBase(n){return String(n||'').replace(/\.[^.]+$/,'').replace(/(v\d+|\d{6}(-\d+)?|\d{8}|\(\d+\)|\d+차|초안|수정본?|최종본?|clean|redline|비교본|마크업|보냄|받음)/gi,'').replace(/[\s_\-·.()\[\]]+/g,'').toLowerCase();}
 const _docQ={};
 function mdDocRow(f,showPath){
   const tg=mdTag(f),sub=[tg&&/^\d{4}-\d{2}-\d{2}/.test(tg.x)?tg.x:(f.mod||'')+(tg&&tg.x?' · '+tg.x:'')];
+  if(showPath&&f._older)sub.push('이전 판 '+f._older+'건 숨김');
   if(showPath&&f.path)sub.push(f.path);else if(!showPath&&f.path&&f.path.includes(' / '))sub.push(f.path.split(' / ').slice(1).join(' / '));
   return`<div class="md-doc" data-n="${escH(String(f.name||'').toLowerCase())}" data-fid="${escH(f.id||'')}"><span class="md-di">${mdDocIcon(f)}</span><div class="md-dn" onclick="this.classList.toggle('open')"><b>${escH(f.name)}</b><small>${escH(sub.filter(Boolean).join(' · '))}</small></div><button type="button" class="md-star${tg?' on':''}" data-dstar="1" aria-label="주요 문서 표시">${tg?'★':'☆'}</button><a class="md-lnk" href="${escH(f.url)}" target="_blank" rel="noopener" aria-label="드라이브에서 열기">🔗</a></div>
   <div class="md-pick" hidden>${DTAGS.map(([t,i])=>`<button type="button" data-dtag="${t}" class="${tg&&tg.t===t?'on':''}">${i} ${t}</button>`).join('')}${tg?'<button type="button" data-dtag="없음">✕ 표시 빼기</button>':''}</div>`;
@@ -1181,13 +1182,18 @@ function mdDocsHTML(m){
   if(!CFG.driveSyncUrl)return'<div class="md-empty">설정에서 「드라이브 동기화 주소」를 넣으면 사건 폴더의 문서가 여기 나옵니다.</div>';
   const c=_docs[m.id];
   if(!c||c.loading){mdLoadDocs(m);return'<div class="md-empty">드라이브에서 문서를 불러오는 중…</div>';}
-  const head=`<div class="md-dhead"><span>${c.files?`문서 ${c.files.length}건${c.skipped?` · 구버전 폴더 ${c.skipped}개 제외`:''}`:''}</span><button type="button" class="md-edit" onclick="mdLoadDocs(D.matters.find(x=>x.id==='${m.id}'),true);renderContent()">↻ 새로 고침</button></div>`;
+  const head=`<div class="md-dhead"><span>${c.files?`문서 ${c.files.length}건${c.skipped?` · 구버전·송수신 기록 폴더 ${c.skipped}개 제외`:''}`:''}${c.archiveUrl?` · <a href="${escH(c.archiveUrl)}" target="_blank" rel="noopener">📮 송수신 기록</a>`:''}</span><button type="button" class="md-edit" onclick="mdLoadDocs(D.matters.find(x=>x.id==='${m.id}'),true);renderContent()">↻ 새로 고침</button></div>`;
   if(c.err)return head+`<div class="md-empty" style="color:var(--r)">${escH(c.err)}</div>`;
   if(!c.files.length)return head+'<div class="md-empty">폴더에 문서가 없습니다.</div>';
   const q=_docQ[m.id]||'';
   if(q)setTimeout(()=>{const i=document.querySelector('.md-q');if(i)mdDocFilter(i);},0);
-  const tagged=c.files.filter(mdTag);
   const tkey=f=>{const t=mdTag(f);return(/^\d{4}-\d{2}-\d{2}/.test(t.x)?t.x.slice(0,10):'')||f.mod||'';};
+  /* 같은 문서(mdBase)는 가장 최근 판 하나만 ★에 보인다. 이전 보냄·받음 판은 드라이브 「90_송수신 기록」에 날짜별로 보관(스크립트) */
+  const latest={},older={};
+  c.files.filter(mdTag).forEach(f=>{const k=mdBase(f.name)||f.id,o=latest[k];
+    if(!o||tkey(f)>tkey(o)||(tkey(f)===tkey(o)&&String(f.mod)>String(o.mod))){if(o)older[k]=(older[k]||0)+1;latest[k]=f;}else older[k]=(older[k]||0)+1;});
+  const tagged=Object.values(latest);
+  tagged.forEach(f=>{f._older=older[mdBase(f.name)||f.id]||0;});
   const star=`<details class="md-month md-star-sec" open data-o="1"><summary><span>★ 주요 문서</span><span class="md-mt">${tagged.length}</span></summary>${tagged.length?DTAGS.map(([t,i,l])=>{const fs=tagged.filter(f=>mdTag(f).t===t).sort((a,b)=>tkey(b).localeCompare(tkey(a)));return fs.length?`<div class="md-sub">${i} ${l} <span>${fs.length}</span></div><div class="entry-list">${fs.map(f=>mdDocRow(f,true)).join('')}</div>`:'';}).join(''):'<div class="md-empty">아직 표시한 문서가 없습니다. Claude가 사건 폴더에 저장하는 최종본·받은 자료는 자동으로 표시되고, 아래 목록의 ☆로 직접 붙일 수도 있습니다.</div>'}</details>`;
   const by={},order=[];
   c.files.forEach(f=>{const k=(f.path||'').split(' / ')[0]||'';if(!(k in by)){by[k]=[];order.push(k);}by[k].push(f);});
