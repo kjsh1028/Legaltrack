@@ -21,6 +21,11 @@
  *  - 웹 앱은 비밀 키가 맞을 때만 동작한다.
  *  - 하루 1회 점검에서 같은 폴더에 상태가 다른 사건이 연결되어 있으면 옮기지 않고 기록만 남긴다.
  *  - 옮긴 내역은 「율촌 사건」 폴더의 '_LegalTrack 동기화 기록' 시트에 남는다.
+ *
+ * 4) 문서 목록(읽기 전용): 앱의 사건 상세 「문서」 탭이 ?op=list&folder=폴더ID 로 부르면
+ *    그 사건 폴더 안 파일 이름·링크·수정일을 돌려준다. 「구버전」이 이름에 들어간 폴더는 건너뛴다.
+ *    「율촌 사건」 폴더 아래에 있는 폴더만 읽고, 파일을 옮기거나 바꾸지 않는다.
+ *    이 기능을 처음 쓸 때는 배포 → 배포 관리 → 연필(수정) → 버전: 새 버전 → 배포 (주소는 그대로).
  */
 
 const DATA_URL = 'https://raw.githubusercontent.com/kjsh1028/Legaltrack/main/legaltrack-data.json';
@@ -78,6 +83,7 @@ function getKey_() {
 function doGet(e) {
   const p = (e && e.parameter) || {};
   if (p.key !== getKey_()) return json_({ error: '키가 맞지 않습니다' });
+  if (p.op === 'list') return json_(listFolder_(p.folder));
   const moved = [], rows = [];
   String(p.items || '').split(',').filter(Boolean).forEach(it => {
     const [folderId, status] = it.split(':');
@@ -121,6 +127,54 @@ function syncLegalTrackFolders() {
     if (r) rows.push(['이동(정기)', names, r.folderName, '→ ' + r.destName]);
   });
   if (rows.length) log_(rows);
+}
+
+/* ── 4) 문서 목록 (읽기 전용) ── */
+
+/** 폴더가 「율촌 사건」 아래에 있는지(최대 6단계 위까지) */
+function underRoot_(folder) {
+  let cur = [folder];
+  for (let d = 0; d < 6 && cur.length; d++) {
+    const next = [];
+    for (const f of cur) {
+      const ps = f.getParents();
+      while (ps.hasNext()) {
+        const p = ps.next();
+        if (p.getId() === ROOT_FOLDER_ID) return true;
+        next.push(p);
+      }
+    }
+    cur = next;
+  }
+  return false;
+}
+
+function listFolder_(id) {
+  id = folderIdOf_(id) || id;
+  if (!id || !/^[\w-]+$/.test(id)) return { error: '폴더 주소가 없습니다' };
+  let root;
+  try { root = DriveApp.getFolderById(id); } catch (e) { return { error: '폴더를 열 수 없습니다' }; }
+  if (root.isTrashed()) return { error: '휴지통에 있는 폴더입니다' };
+  if (!underRoot_(root)) return { error: '「율촌 사건」 폴더 밖의 폴더는 읽지 않습니다' };
+  const files = [], MAX = 400;
+  let skipped = 0;
+  (function walk(folder, path, depth) {
+    const fs = folder.getFiles();
+    while (fs.hasNext() && files.length < MAX) {
+      const f = fs.next();
+      if (f.isTrashed()) continue;
+      files.push({ name: f.getName(), url: f.getUrl(), path: path, mod: Utilities.formatDate(f.getLastUpdated(), 'Asia/Seoul', 'yyyy-MM-dd'), mime: f.getMimeType() });
+    }
+    if (depth >= 4) return;
+    const ds = folder.getFolders();
+    while (ds.hasNext() && files.length < MAX) {
+      const d = ds.next();
+      if (d.isTrashed()) continue;
+      if (/구버전/.test(d.getName())) { skipped++; continue; }
+      walk(d, path ? path + ' / ' + d.getName() : d.getName(), depth + 1);
+    }
+  })(root, '', 0);
+  return { ok: true, folder: root.getName(), url: root.getUrl(), files: files, skipped: skipped, more: files.length >= MAX };
 }
 
 /* ── 공통 ── */
