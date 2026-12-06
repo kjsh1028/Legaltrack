@@ -3716,7 +3716,7 @@
       "name": "새만금 와이에이치에너지 경매자산 인수·블랙웨이브 합작 (AllBright 김훈",
       "client": "알브라이트",
       "type": "time-b",
-      "status": "prospect",
+      "status": "failed",
       "areas": [],
       "retainer_amount": null,
       "retainer_cur": "KRW",
@@ -3746,7 +3746,12 @@
       "driveLinkLabel": "사건 폴더",
       "memo": "",
       "clientId": "ms7c62zqkanis",
-      "contactId": null
+      "contactId": null,
+      "failed_date": "2026-12-06",
+      "fail_category": "다른 로펌 선택",
+      "fail_reason": "",
+      "fail_competitor": "",
+      "fail_memo": ""
     },
     {
       "id": "mw46erctqfk1e",
