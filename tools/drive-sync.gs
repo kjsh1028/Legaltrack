@@ -30,6 +30,7 @@
  * 6) 송수신 기록(2026-12-06): 매일 새벽 4시 10분(상해)에 수임준비·진행 중 사건 폴더를 돌며, 같은 문서의
  *    꼬리표 붙은 판이 여러 개면 가장 최근 판만 제자리에 두고, 밀려난 #보냄·#받음 판은 사건 폴더의
  *    「90_송수신 기록/YYMMDD 보냄|받음」 폴더로 옮긴다(꼬리표·이름은 그대로). 밀려난 #최신본 표시는 뺀다.
+ *    같은 날짜의 판(docx·pdf, clean·redline 등 함께 보낸 세트)은 옮기지 않고, 더 이른 날짜의 판만 정리한다.
  *    꼬리표 없는 파일은 건드리지 않는다. 미리 보기만 하려면 archivePreview 실행(옮기지 않고 기록 시트에만 남김).
  * 5) 문서 꼬리표: ?op=tag&file=파일ID&tag=최신본|보냄|받음|없음&note=메모 → 파일 「설명」 첫 줄에
  *    「#보냄 · 2026-12-06 · 메모」를 적거나 뺀다. 파일 이름·내용·위치는 바꾸지 않는다. 「율촌 사건」 아래 파일만.
@@ -316,6 +317,9 @@ function archiveFolder_(caseId, dry) {
     if (g.length < 2) return;
     g.sort((a, b) => b.date.localeCompare(a.date) || b.mod - a.mod);
     g.slice(1).forEach(x => {
+      // 같은 날 함께 보낸·받은 판(docx·pdf, clean·redline 등)은 한 세트이므로 그대로 둔다.
+      // 최신 판보다 날짜가 이른 판만 정리한다 (2026-12-06 미리 보기 점검 후 수정)
+      if (x.date >= g[0].date) return;
       const name = x.f.getName();
       if (x.tag === '최신본') {
         if (!dry) x.f.setDescription(String(x.f.getDescription() || '').replace(TAG_LINE, ''));

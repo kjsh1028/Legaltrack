@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta name="app-version" content="2026120604">
+<meta name="app-version" content="2026120605">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
@@ -579,7 +579,7 @@ if('serviceWorker' in navigator){
 
 
 const CFG_KEY='lt_cfg_v7',LOCAL_KEY='lt_data_v7';
-const APP_VERSION='2026120604';
+const APP_VERSION='2026120605';
 let CFG={supaUrl:'',supaKey:'',usdKrw:1380,cnyKrw:190,ghToken:'',ghRepo:'kjsh1028/Legaltrack',ghBranch:'main',anthropicKey:'',driveSyncUrl:''};
 let D={matters:[],entries:[],payments:[],clients:[],contacts:[],todos:[],expenses:[],cardExpenses:[]};
 let curTab=0,timerObj=null,timerIv=null;
@@ -1197,11 +1197,12 @@ function mdDocsHTML(m){
   if(q)setTimeout(()=>{const i=document.querySelector('.md-q');if(i)mdDocFilter(i);},0);
   const tkey=f=>{const t=mdTag(f);return(/^\d{4}-\d{2}-\d{2}/.test(t.x)?t.x.slice(0,10):'')||f.mod||'';};
   /* 같은 문서(mdBase)는 가장 최근 판 하나만 ★에 보인다. 이전 보냄·받음 판은 드라이브 「90_송수신 기록」에 날짜별로 보관(스크립트) */
-  const latest={},older={};
-  c.files.filter(mdTag).forEach(f=>{const k=mdBase(f.name)||f.id,o=latest[k];
-    if(!o||tkey(f)>tkey(o)||(tkey(f)===tkey(o)&&String(f.mod)>String(o.mod))){if(o)older[k]=(older[k]||0)+1;latest[k]=f;}else older[k]=(older[k]||0)+1;});
-  const tagged=Object.values(latest);
-  tagged.forEach(f=>{f._older=older[mdBase(f.name)||f.id]||0;});
+  /* 같은 날짜의 판(docx·pdf, clean·redline 등 함께 보낸 세트)은 모두 보이고, 더 이른 날짜의 판만 숨긴다 (2026-12-06) */
+  const grp={};
+  c.files.filter(mdTag).forEach(f=>{const k=mdBase(f.name)||f.id;(grp[k]=grp[k]||[]).push(f);});
+  const tagged=[];
+  Object.values(grp).forEach(g=>{const top=g.reduce((a,f)=>tkey(f)>a?tkey(f):a,'');
+    const keep=g.filter(f=>tkey(f)===top),n=g.length-keep.length;keep.forEach(f=>{f._older=n;tagged.push(f);});});
   const star=`<details class="md-month md-star-sec" open data-o="1"><summary><span>★ 주요 문서</span><span class="md-mt">${tagged.length}</span></summary>${tagged.length?DTAGS.map(([t,i,l])=>{const fs=tagged.filter(f=>mdTag(f).t===t).sort((a,b)=>tkey(b).localeCompare(tkey(a)));return fs.length?`<div class="md-sub">${i} ${l} <span>${fs.length}</span></div><div class="entry-list">${fs.map(f=>mdDocRow(f,true)).join('')}</div>`:'';}).join(''):'<div class="md-empty">아직 표시한 문서가 없습니다. Claude가 사건 폴더에 저장하는 최종본·받은 자료는 자동으로 표시되고, 아래 목록의 ☆로 직접 붙일 수도 있습니다.</div>'}</details>`;
   const by={},order=[];
   c.files.forEach(f=>{const k=(f.path||'').split(' / ')[0]||'';if(!(k in by)){by[k]=[];order.push(k);}by[k].push(f);});
