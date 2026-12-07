@@ -4867,6 +4867,14 @@
   ],
   "entries": [
     {
+      "id": "mxcoua6hlz5qd",
+      "matterId": "mq33mk2e2x560",
+      "date": "2026-12-07",
+      "minutes": 30,
+      "description": "중국팀 주간 회의",
+      "billable": false
+    },
+    {
       "id": "mxbcx665y5itl",
       "matterId": "mw92ocppsdc2f",
       "date": "2026-12-06",
