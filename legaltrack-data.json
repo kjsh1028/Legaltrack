@@ -3209,7 +3209,7 @@
       "name": "잉커(盈科) 중국기업 한국 자회사 법률의견서",
       "client": "",
       "type": "time-b",
-      "status": "hold",
+      "status": "prospect",
       "areas": [
         "일반자문"
       ],
@@ -3242,7 +3242,7 @@
       "memo": "박재현 소개",
       "clientId": null,
       "contactId": null,
-      "hold_from": "prospect"
+      "hold_from": null
     },
     {
       "id": "mvqgzjbllwbt8",
