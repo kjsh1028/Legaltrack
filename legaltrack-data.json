@@ -3168,7 +3168,7 @@
       "name": "CIMC 부산 티앤씨 인수",
       "client": "알브라이트",
       "type": "time-b",
-      "status": "prospect",
+      "status": "failed",
       "retainer_amount": null,
       "retainer_cur": "KRW",
       "rate": null,
@@ -3201,7 +3201,12 @@
       "areas": [
         "M&A",
         "부동산"
-      ]
+      ],
+      "failed_date": "2026-12-07",
+      "fail_category": "다른 로펌 선택",
+      "fail_reason": "",
+      "fail_competitor": "",
+      "fail_memo": ""
     },
     {
       "id": "mvpgpiy59g53f",
