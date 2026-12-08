@@ -4970,6 +4970,14 @@
   ],
   "entries": [
     {
+      "id": "mxeqyzdiimq3r",
+      "matterId": "mq20urwkdcwfj",
+      "date": "2026-12-08",
+      "minutes": 60,
+      "description": "소장 검토",
+      "billable": true
+    },
+    {
       "id": "mxeny3sbc6bex",
       "matterId": "mq4p0ubk74z8q",
       "date": "2026-12-08",
