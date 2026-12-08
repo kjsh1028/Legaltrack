@@ -734,7 +734,7 @@
     },
     {
       "id": "mqd4pfipevj67",
-      "code": "에이스 정재훈",
+      "code": "정재훈/2026형제24041",
       "name": "정재훈 의료 수사",
       "client": "정재훈",
       "type": "litigation",
@@ -770,7 +770,8 @@
       "memo": "",
       "areas": [
         "형사"
-      ]
+      ],
+      "hold_from": null
     },
     {
       "id": "mqelrjr4iee53",
