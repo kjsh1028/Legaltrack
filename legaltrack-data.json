@@ -4953,6 +4953,14 @@
   ],
   "entries": [
     {
+      "id": "mxe0f445rka1o",
+      "matterId": "mw96h6spqe3tm",
+      "date": "2026-12-08",
+      "minutes": 42,
+      "description": "법류자문 비용 최종 논의 및 매수인 거래 비용 답변",
+      "billable": true
+    },
+    {
       "id": "mxe0e1hngnl1z",
       "matterId": "mtbeaqaa7rmnm",
       "date": "2026-12-08",
