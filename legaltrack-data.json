@@ -4875,7 +4875,7 @@
       "name": "엠코베이뉴에너지 양극재 원료 수입 상사금융 (김훈 소개)",
       "client": "엠코베이뉴에너지",
       "type": "biz-b",
-      "status": "prospect",
+      "status": "failed",
       "retainer_amount": null,
       "retainer_cur": "KRW",
       "rate": null,
@@ -4907,7 +4907,12 @@
       "contactId": "ms7c6g39vahfn",
       "areas": [
         "투자금융"
-      ]
+      ],
+      "failed_date": "2026-12-08",
+      "fail_category": "기타",
+      "fail_reason": "우리가 드롭",
+      "fail_competitor": "",
+      "fail_memo": ""
     },
     {
       "id": "mxd25kljfk72l",
