@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta name="app-version" content="2026120701">
+<meta name="app-version" content="2026120901">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
@@ -470,6 +470,10 @@ html,body{height:100%;background:var(--bg);
   .field input,.field select,.field textarea{font-size:16px!important}
   .savebtn{font-size:16px!important;padding:15px!important}
 }
+.td-card .td-title,.td-card .td-note{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.td-card .td-link{display:none!important}
+.td-card.open .td-title,.td-card.open .td-note{display:block;-webkit-line-clamp:unset;overflow:visible}
+.td-card.open .td-link{display:inline-flex!important}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -579,7 +583,7 @@ if('serviceWorker' in navigator){
 
 
 const CFG_KEY='lt_cfg_v7',LOCAL_KEY='lt_data_v7';
-const APP_VERSION='2026120701';
+const APP_VERSION='2026120901';
 let CFG={supaUrl:'',supaKey:'',usdKrw:1380,cnyKrw:190,ghToken:'',ghRepo:'kjsh1028/Legaltrack',ghBranch:'main',anthropicKey:'',driveSyncUrl:''};
 let D={matters:[],entries:[],payments:[],clients:[],contacts:[],todos:[],expenses:[],cardExpenses:[]};
 let curTab=0,timerObj=null,timerIv=null;
@@ -2306,13 +2310,22 @@ function dueBadge(due){
   return`<span style="font-size:11px;font-weight:700;color:${color}">${txt}</span>`;
 }
 
+/* 할 일 카드: 목록에는 제목·메모를 한 줄로 줄여 보이고, 카드를 누르면 펼쳐 전문을 본다(2026-12-09). 수정은 ✏️ */
+const _todoOpen=new Set();
+function toggleTodoCard(id,el){
+  if(_todoOpen.has(id))_todoOpen.delete(id);else _todoOpen.add(id);
+  const open=_todoOpen.has(id);
+  el.classList.toggle('open',open);
+  const mo=el.querySelector('.td-more');if(mo)mo.textContent=open?'▴ 접기':'▾ 자세히';
+}
 function renderTodoItem(t){
   const m=t.matterId?D.matters.find(x=>x.id===t.matterId):null;
   const pColor={high:'var(--r)',normal:'var(--b)',low:'var(--text3)'}[t.priority||'normal'];
   const pLabel={high:'높음',normal:'보통',low:'낮음'}[t.priority||'normal'];
   const isOverdue=t.due&&diffDays(t.due)<0&&!t.done;
 
-  return`<div onclick="openTodoModal('${t.id}')" style="background:#fff;border-radius:14px;padding:14px;margin-bottom:8px;box-shadow:var(--shadow);border:1px solid ${isOverdue?'var(--r)':'var(--border)'};${isOverdue?'border-left:3px solid var(--r)':''};cursor:pointer">
+  const open=_todoOpen.has(t.id);
+  return`<div class="td-card${open?' open':''}" onclick="toggleTodoCard('${t.id}',this)" style="background:#fff;border-radius:14px;padding:14px;margin-bottom:8px;box-shadow:var(--shadow);border:1px solid ${isOverdue?'var(--r)':'var(--border)'};${isOverdue?'border-left:3px solid var(--r)':''};cursor:pointer">
   <div style="display:flex;align-items:flex-start;gap:10px">
     <!-- 체크박스 -->
     <button onclick="event.stopPropagation();toggleTodoDone('${t.id}')" style="width:24px;height:24px;border-radius:50%;border:2px solid ${t.done?'var(--g)':'var(--border)'};background:${t.done?'var(--g)':'transparent'};flex-shrink:0;cursor:pointer;display:flex;align-items:center;justify-content:center;margin-top:1px">
@@ -2320,7 +2333,7 @@ function renderTodoItem(t){
     </button>
     <!-- 내용 -->
     <div style="flex:1;min-width:0">
-      <div style="font-size:15px;font-weight:600;color:var(--text);margin-bottom:5px;${t.done?'text-decoration:line-through;opacity:.5':''}">${t.title}</div>
+      <div class="td-title" style="font-size:15px;font-weight:600;color:var(--text);margin-bottom:5px;${t.done?'text-decoration:line-through;opacity:.5':''}">${t.title}</div>
       <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-bottom:${t.note||t.link?'6px':'0'}">
         <span style="font-size:11px;padding:2px 8px;border-radius:10px;font-weight:600;background:${t.cat==='yulchon'?'var(--gl)':t.cat==='sales'?'var(--ol)':'var(--bl)'};color:${t.cat==='yulchon'?'var(--g2)':t.cat==='sales'?'var(--o)':'var(--b)'}">
           ${t.cat==='yulchon'?'🏛️ 율촌':t.cat==='sales'?'📢 영업':'👤 개인'}
@@ -2329,13 +2342,14 @@ function renderTodoItem(t){
         <span style="font-size:11px;font-weight:600;color:${pColor}">●  ${pLabel}</span>
         ${t.due?dueBadge(t.due):''}
       </div>
-      ${t.note?`<div style="font-size:12px;color:var(--text3);line-height:1.5;margin-bottom:4px">${t.note}</div>`:''}
-      ${t.link?`<a href="${t.link}" target="_blank" style="display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--b);font-weight:600;text-decoration:none;background:var(--bl);padding:4px 10px;border-radius:8px">
+      ${t.note?`<div class="td-note" style="font-size:12px;color:var(--text3);line-height:1.5;margin-bottom:4px">${t.note}</div>`:''}
+      ${(t.note||t.link)?`<div class="td-more" style="font-size:11px;color:var(--text3)">${open?'▴ 접기':'▾ 자세히'}</div>`:''}
+      ${t.link?`<a class="td-link" onclick="event.stopPropagation()" href="${t.link}" target="_blank" style="display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--b);font-weight:600;text-decoration:none;background:var(--bl);padding:4px 10px;border-radius:8px">
         📎 ${t.linkLabel||'파일/링크 열기'}
       </a>`:''}
     </div>
     <!-- 액션 버튼 -->
-    <button onclick="openTodoModal('${t.id}')" style="background:none;border:none;cursor:pointer;font-size:16px;padding:2px;color:var(--text3)">✏️</button>
+    <button onclick="event.stopPropagation();openTodoModal('${t.id}')" style="background:none;border:none;cursor:pointer;font-size:16px;padding:2px;color:var(--text3)">✏️</button>
   </div>
 </div>`;}
 
