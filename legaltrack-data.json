@@ -4966,6 +4966,46 @@
       "fail_reason": "울촌 자체 결정",
       "fail_competitor": "",
       "fail_memo": ""
+    },
+    {
+      "id": "mxfmrdt1k06yo",
+      "code": "키움증권/GEN/당진데이터센터SOC의견서",
+      "name": "키움증권 당진 송산 AI데이터센터 브릿지대출 SOC 해당성 법률의견서 (구조화금융8팀 송병국)",
+      "client": "키움증권",
+      "type": "fixed-f",
+      "status": "prospect",
+      "areas": [
+        "투자금융"
+      ],
+      "retainer_amount": 5000000,
+      "retainer_cur": "KRW",
+      "rate": null,
+      "rate_cur": "KRW",
+      "cap_amount": null,
+      "estimated_amount": null,
+      "cap_cur": "KRW",
+      "ret_total": null,
+      "ret_cur": null,
+      "monthly_hours": null,
+      "overage_rate": null,
+      "ret_start": null,
+      "ret_end": null,
+      "lit_retainer": null,
+      "lit_balance": null,
+      "lit_mode": null,
+      "contingency_amount": null,
+      "contingency_condition": null,
+      "achievement_type": "solo",
+      "collab_team": "",
+      "my_ratio": 100,
+      "billed_amount": null,
+      "billed_cur": "KRW",
+      "starred": false,
+      "driveLink": "https://drive.google.com/drive/folders/1lWrf86yOYug92TOiYp3CXi4d6q2zBCPA",
+      "driveLinkLabel": "사건 폴더",
+      "memo": "2026-12-09 수임준비 등록. 송병국 차장 메일(2026-12-09) - 구조화금융 사업부에서 받은 것과 같은 목적(NCR 감소)의 검토 요청. 가산 의견서(261127)와 같은 유형. 차주 당진아이디씨홀딩스, 브릿지 670억 중 키움 Tr.A 300억. 코드 요청 메일 초안 작성(미발송).",
+      "clientId": "mrd1j5juo3ywl",
+      "contactId": "mxfmrdsrj1ya6"
     }
   ],
   "entries": [
@@ -11268,6 +11308,23 @@
       "address": "",
       "tags": [],
       "note": "KPMG 연락 창구(LOI 제출·회신 발송)"
+    },
+    {
+      "id": "mxfmrdsrj1ya6",
+      "name": "송병국",
+      "title": "차장",
+      "dept": "구조화금융8팀",
+      "company": "키움증권",
+      "clientId": "mrd1j5juo3ywl",
+      "email": "55tabigi@kiwoom.com",
+      "mobile": "",
+      "tel": "02-3787-0390",
+      "wechat": "",
+      "kakao": "",
+      "met_date": "2026-12-09",
+      "address": "",
+      "tags": [],
+      "note": "당진 송산 AI데이터센터 브릿지대출 SOC 의견 요청(2026-12-09)"
     }
   ],
   "todos": [
