@@ -12648,6 +12648,19 @@
       "linkLabel": "",
       "done": false,
       "doneAt": null
+    },
+    {
+      "id": "mxfqf7sdwoj6h",
+      "title": "부옥 JV 대성 잔여 수임료 청구서(RMB 75,235) 정산 확인·송금",
+      "cat": "yulchon",
+      "priority": "high",
+      "due": "",
+      "matterId": "mq682ysy3qq32",
+      "note": "12/9 대성 김해영 청구서 수령, 같은 날 14:09 수령·내부 확인 후 처리 회신 보냄. 김정민 변호사와 확인: 2026년 고객 청구·수령액(4/14 방식은 고객 수령액의 25%, cap 150,000 중 74,765 지급 완료), 잔액 전액 지급 여부, 2025-12-18 청구서(14,045) 포함 여부. 송금 후 대성에 알림.",
+      "link": "",
+      "linkLabel": "",
+      "done": false,
+      "doneAt": null
     }
   ],
   "expenses": [
