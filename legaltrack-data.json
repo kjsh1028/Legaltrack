@@ -5090,6 +5090,14 @@
   ],
   "entries": [
     {
+      "id": "mxiqbj7pp6mai",
+      "matterId": "mw96h6spqe3tm",
+      "date": "2026-12-11",
+      "minutes": 120,
+      "description": "수임 확정. 수임계약서 작성. 실사 시작 프로세스 확정. 자료 검토",
+      "billable": true
+    },
+    {
       "id": "mxiqabr0gpa2w",
       "matterId": "mw92ocppsdc2f",
       "date": "2026-12-11",
