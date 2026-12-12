@@ -5090,6 +5090,14 @@
   ],
   "entries": [
     {
+      "id": "mxk85ldk5fh9q",
+      "matterId": "mq20ac8bqbt35",
+      "date": "2026-12-12",
+      "minutes": 120,
+      "description": "글로벌데이터 권규석 대표 미팅 및 점심",
+      "billable": false
+    },
+    {
       "id": "mxk850wkdv3xd",
       "matterId": "mw96h6spqe3tm",
       "date": "2026-12-12",
