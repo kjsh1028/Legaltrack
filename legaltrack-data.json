@@ -12946,6 +12946,19 @@
   ],
   "cardExpenses": [
     {
+      "id": "mxk3caezyffts",
+      "date": "2026-12-12",
+      "amount": 46,
+      "currency": "USD",
+      "category": "접대",
+      "merchant": "금수강산",
+      "content": "점심",
+      "attendees": [
+        "글로벌데이터 권규석 대표. 춘양자본 오명"
+      ],
+      "matterId": "mw96h6spqe3tm"
+    },
+    {
       "id": "mx4bydwniyfry",
       "date": "2026-12-01",
       "amount": 52,
