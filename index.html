@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta name="app-version" content="2026120901">
+<meta name="app-version" content="2026121201">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
@@ -583,7 +583,7 @@ if('serviceWorker' in navigator){
 
 
 const CFG_KEY='lt_cfg_v7',LOCAL_KEY='lt_data_v7';
-const APP_VERSION='2026120901';
+const APP_VERSION='2026121201';
 let CFG={supaUrl:'',supaKey:'',usdKrw:1380,cnyKrw:190,ghToken:'',ghRepo:'kjsh1028/Legaltrack',ghBranch:'main',anthropicKey:'',driveSyncUrl:''};
 let D={matters:[],entries:[],payments:[],clients:[],contacts:[],todos:[],expenses:[],cardExpenses:[]};
 let curTab=0,timerObj=null,timerIv=null;
@@ -3574,7 +3574,6 @@ function renderCardPage(){
 function openCardModal(eid){
   const em=eid?(D.cardExpenses||[]).find(x=>x.id===eid):null;
   const cats=['식사','교통','숙박','접대','기타'];
-  const matterOpts=D.matters.filter(m=>m.status!=='failed').map(m=>`<option value="${m.id}" ${em?.matterId===m.id?'selected':''}>${m.name}</option>`).join('');
   const attendeeList=(em?.attendees||[]);
   document.getElementById('modalArea').innerHTML=`
 <div class="mbg" onclick="if(event.target===this)closeModal()">
@@ -3602,15 +3601,49 @@ function openCardModal(eid){
   </div>
 </div>
 <div class="field"><label>연결 Matter (선택)</label>
-  <select id="ce_matter" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit">
-    <option value="">— 연결 안함 —</option>${matterOpts}
-  </select>
+  <div style="position:relative">
+    <input id="ce_matterSearch" placeholder="Matter 이름·코드·고객 검색 또는 눌러서 선택" autocomplete="off"
+      value="${(()=>{const m=D.matters.find(x=>x.id===em?.matterId);return m?(m.code?'['+m.code+'] ':'')+m.name:'';})()}"
+      oninput="document.getElementById('ce_matter').value='';ceMatterSearch(this.value)"
+      onfocus="this.select();ceMatterSearch('')"
+      onblur="setTimeout(ceMatterBlur,200)"
+      style="width:100%;padding:10px 34px 10px 10px;border:1px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;background:#fff;box-sizing:border-box">
+    <span onmousedown="event.preventDefault()" onclick="const i=document.getElementById('ce_matterSearch');i.focus();ceMatterSearch('')" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--text3);cursor:pointer;font-size:12px">▼</span>
+    <input type="hidden" id="ce_matter" value="${em?.matterId||''}">
+    <div id="ce_matterDropdown" style="display:none;position:absolute;bottom:100%;left:0;right:0;margin-bottom:4px;background:#fff;border:1px solid var(--border);border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,.12);z-index:100;max-height:260px;overflow-y:auto"></div>
+  </div>
 </div>
 <button class="savebtn" onclick="saveCardExpense('${eid||''}')">저장</button>
 <button class="cancelbtn" onclick="closeModal()">취소</button>
 ${em?`<div style="text-align:right;margin-top:8px"><button onclick="deleteCardExpense('${eid}')" style="background:none;border:1px solid var(--border);color:var(--text3);font-size:12px;cursor:pointer;padding:5px 12px;border-radius:8px;font-family:inherit">🗑️ 삭제</button></div>`:''}
 </div></div>`;
   window._ceAttendees=[...attendeeList];
+}
+
+// 법인카드 지출 - Matter 검색(누르면 전체 목록, 입력하면 이름·코드·고객으로 걸러 냄)
+function ceMatterSearch(q){
+  const dd=document.getElementById('ce_matterDropdown');if(!dd)return;
+  q=(q||'').trim().toLowerCase();
+  const ms=D.matters.filter(m=>m.status!=='failed');
+  const f=q?ms.filter(m=>[m.name,m.code,m.client].some(v=>(v||'').toLowerCase().includes(q))):ms;
+  const esc=v=>String(v||'').replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/"/g,'&quot;');
+  let html=q?'':makeDropdownItem('— 연결 안함 —','',`ceMatterPick('','')`);
+  f.slice(0,q?30:200).forEach(m=>{
+    const label=(m.code?'['+m.code+'] ':'')+m.name;
+    html+=makeDropdownItem(m.name,[m.code,m.client].filter(Boolean).join(' · '),`ceMatterPick('${m.id}','${esc(label)}')`);
+  });
+  dd.innerHTML=html||'<div style="padding:10px;font-size:13px;color:var(--text3)">검색 결과 없음</div>';
+  dd.style.display='block';
+}
+function ceMatterPick(id,label){
+  document.getElementById('ce_matter').value=id;
+  document.getElementById('ce_matterSearch').value=label;
+  document.getElementById('ce_matterDropdown').style.display='none';
+}
+function ceMatterBlur(){
+  const dd=document.getElementById('ce_matterDropdown');if(dd)dd.style.display='none';
+  const h=document.getElementById('ce_matter'),i=document.getElementById('ce_matterSearch');
+  if(h&&i&&!h.value)i.value='';
 }
 
 function addAttendee(){
