@@ -5090,6 +5090,14 @@
   ],
   "entries": [
     {
+      "id": "mxladgvrmsc2q",
+      "matterId": "mq20ac8bqbt35",
+      "date": "2026-12-13",
+      "minutes": 150,
+      "description": "CNICC 보스코 대표 미팅 식사. 한국 투자 관련 논의",
+      "billable": true
+    },
+    {
       "id": "mxlacoaxl5hr9",
       "matterId": "mw96h6spqe3tm",
       "date": "2026-12-13",
