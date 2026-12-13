@@ -5090,6 +5090,14 @@
   ],
   "entries": [
     {
+      "id": "mxlacoaxl5hr9",
+      "matterId": "mw96h6spqe3tm",
+      "date": "2026-12-13",
+      "minutes": 300,
+      "description": "실사 보고서와 KPMG 질의서 초안 작성 계속",
+      "billable": true
+    },
+    {
       "id": "mxlabtofjr69h",
       "matterId": "mw92ocppsdc2f",
       "date": "2026-12-13",
