@@ -5136,6 +5136,14 @@
   ],
   "entries": [
     {
+      "id": "mxnj25mqkq3ie",
+      "matterId": "mtbeaqaa7rmnm",
+      "date": "2026-12-15",
+      "minutes": 60,
+      "description": "다보정밀 보충 계약 은행 에스크로 계약 클로징 업무 계속",
+      "billable": true
+    },
+    {
       "id": "mxnj1aphlhizg",
       "matterId": "mq4p0ubk74z8q",
       "date": "2026-12-15",
