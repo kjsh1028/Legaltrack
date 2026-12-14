@@ -5136,6 +5136,14 @@
   ],
   "entries": [
     {
+      "id": "mxnizgah5f7nd",
+      "matterId": "mw96h6spqe3tm",
+      "date": "2026-12-15",
+      "minutes": 240,
+      "description": "실사보고서 초안 작성, RFI Q&A 작성, 고객에게 송부",
+      "billable": true
+    },
+    {
       "id": "mxnftco8xtw1p",
       "matterId": "mw92ocppsdc2f",
       "date": "2026-12-14",
