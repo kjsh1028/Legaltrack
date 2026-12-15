@@ -5216,6 +5216,14 @@
   ],
   "entries": [
     {
+      "id": "mxogu3wfn2e3j",
+      "matterId": "mq4p0ubk74z8q",
+      "date": "2026-12-15",
+      "minutes": 60,
+      "description": "관련 서류 수정",
+      "billable": true
+    },
+    {
       "id": "mxo54sevuzs2w",
       "matterId": "mq20ac8bqbt35",
       "date": "2026-12-15",
