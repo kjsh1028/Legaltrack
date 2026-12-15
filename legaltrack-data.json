@@ -5216,6 +5216,14 @@
   ],
   "entries": [
     {
+      "id": "mxotb1hrrrkd4",
+      "matterId": "mwu54b0u1ovo6",
+      "date": "2026-12-16",
+      "minutes": 60,
+      "description": "기존 의견서에 대한 추가 질의에 대한 의견 작성",
+      "billable": true
+    },
+    {
       "id": "mxo1bodw76xil",
       "matterId": "mq20ac8bqbt35",
       "date": "2026-12-15",
