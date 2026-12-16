@@ -13191,6 +13191,45 @@
       "linkLabel": "",
       "done": false,
       "doneAt": null
+    },
+    {
+      "id": "mxpqp927q3vrf",
+      "title": "[세금] 연금저축·IRP 납입 여부 결정 및 연내 납입 (2026 연말정산)",
+      "cat": "personal",
+      "priority": "high",
+      "due": "2026-12-31",
+      "matterId": "",
+      "note": "합계 900만원 한도(연금저축 600만원 포함), 공제율 12%라서 최대 약 119만원 절세(소득세법 제59조의3). 12/31까지 납입해야 2026년 공제. 주의: 조약상 중국 거주자(D안)로 가면 공제 효과가 없을 수 있으니 C·D 방향과 함께 판단. 국민성장펀드 2026 판매는 종료.",
+      "link": "https://docs.google.com/document/d/1x52JS3lLfgHGq6Af9_51by_Jx7Wi0oWRWTknmpPykCk/edit",
+      "linkLabel": "세금 쟁점 정리",
+      "done": false,
+      "doneAt": null
+    },
+    {
+      "id": "mxpqp92ibklei",
+      "title": "[세금] 배우자 기본공제 요건 확인·서류 준비",
+      "cat": "personal",
+      "priority": "normal",
+      "due": "2027-01-15",
+      "matterId": "",
+      "note": "배우자의 2026년 소득금액이 100만원 이하이면 연 150만원 공제(소득세법 제50조①2). 부인 중국 소득 여부 확인 → 가족관계증명서(혼인), 외국인등록사실증명 준비. 요건 맞으면 2024·2025년분 경정청구 검토.",
+      "link": "https://docs.google.com/document/d/1x52JS3lLfgHGq6Af9_51by_Jx7Wi0oWRWTknmpPykCk/edit",
+      "linkLabel": "세금 쟁점 정리",
+      "done": false,
+      "doneAt": null
+    },
+    {
+      "id": "mxpqp92sv25po",
+      "title": "[세금] 율촌 급여팀 확인: 국외근로 비과세·외국납부세액공제 처리",
+      "cat": "personal",
+      "priority": "normal",
+      "due": "2027-01-15",
+      "matterId": "",
+      "note": "① 2026 율촌 급여에 국외근로소득 비과세(월 100만원, 시행령 제16조) 적용 여부 ② 대표처 급여·임대소득·중국 세금 외국납부세액공제는 2027.5 종합소득세 신고에서 본인이 처리한다고 알릴지 검토. 홈택스 간소화 자료는 1월 중순 이후.",
+      "link": "https://docs.google.com/document/d/1x52JS3lLfgHGq6Af9_51by_Jx7Wi0oWRWTknmpPykCk/edit",
+      "linkLabel": "세금 쟁점 정리",
+      "done": false,
+      "doneAt": null
     }
   ],
   "expenses": [
