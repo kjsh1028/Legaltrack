@@ -5216,6 +5216,14 @@
   ],
   "entries": [
     {
+      "id": "mxr8ty1i274bb",
+      "matterId": "mw92ocppsdc2f",
+      "date": "2026-12-17",
+      "minutes": 180,
+      "description": "엔젯과 노앤과 전화 회의 구조에 대한 논의 검토, 고객 질의에 대한 답변 등",
+      "billable": true
+    },
+    {
       "id": "mxq1upw5qbbx6",
       "matterId": "mwnddk7mzciwd",
       "date": "2026-12-16",
