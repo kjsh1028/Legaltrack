@@ -5257,6 +5257,14 @@
   ],
   "entries": [
     {
+      "id": "mxrkq5w0f8cpl",
+      "matterId": "mq20ac8bqbt35",
+      "date": "2026-12-17",
+      "minutes": 120,
+      "description": "김훈 변호사 미팅",
+      "billable": false
+    },
+    {
       "id": "mxpq5bq6767hb",
       "matterId": "mq20hw066a9x0",
       "date": "2026-12-16",
