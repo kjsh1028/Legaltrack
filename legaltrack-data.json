@@ -5298,6 +5298,14 @@
   ],
   "entries": [
     {
+      "id": "mxx9wgv2rlwij",
+      "matterId": "mq20ac8bqbt35",
+      "date": "2026-12-21",
+      "minutes": 120,
+      "description": "상해 실업 왕종 미팅",
+      "billable": false
+    },
+    {
       "id": "mxwr1t18faztz",
       "matterId": "mw92ocppsdc2f",
       "date": "2026-12-21",
