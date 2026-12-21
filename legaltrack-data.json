@@ -5298,6 +5298,14 @@
   ],
   "entries": [
     {
+      "id": "mxwqx8rp29i6n",
+      "matterId": "mq33mk2e2x560",
+      "date": "2026-12-21",
+      "minutes": 36,
+      "description": "중국팀 주간회의",
+      "billable": false
+    },
+    {
       "id": "mxvh4mkkziqxi",
       "matterId": "mq20hw066a9x0",
       "date": "2026-12-20",
@@ -10886,6 +10894,16 @@
       "note": ""
     },
     {
+      "id": "ms5gqnlhkqy91",
+      "matterId": "mqelrjr4iee53",
+      "date": "2026-07-29",
+      "amount": 4424,
+      "currency": "USD",
+      "rate_on_date": 1460,
+      "krw_amount": 6459040,
+      "note": "금액"
+    },
+    {
       "id": "mq2gm94hsvzaf",
       "matterId": "mq20hw066a9x0",
       "date": "2026-06-06",
@@ -10894,6 +10912,16 @@
       "rate_on_date": 226,
       "krw_amount": 11300000,
       "note": "일부 잔금"
+    },
+    {
+      "id": "mq2glry4736rd",
+      "matterId": "mq20hw066a9x0",
+      "date": "2026-06-06",
+      "amount": 50000,
+      "currency": "CNY",
+      "rate_on_date": 226,
+      "krw_amount": 11300000,
+      "note": ""
     },
     {
       "id": "mq69n9n8mn1mq",
@@ -10914,6 +10942,16 @@
       "rate_on_date": 1517,
       "krw_amount": 4551000,
       "note": "1 차 착수금"
+    },
+    {
+      "id": "mqhkdfj8qndbl",
+      "matterId": "mqbzc2fexwrdg",
+      "date": "2026-06-17",
+      "amount": 3000,
+      "currency": "USD",
+      "rate_on_date": 1508,
+      "krw_amount": 4524000,
+      "note": "1차 착수금"
     },
     {
       "id": "mr2nrmbk0t401",
@@ -11073,6 +11111,26 @@
       "currency": "CNY",
       "rate_on_date": 200,
       "krw_amount": 6000000,
+      "note": ""
+    },
+    {
+      "id": "mwjyxyknyr5xf",
+      "matterId": "mqelrjr4iee53",
+      "date": "2026-11-17",
+      "amount": 6261900,
+      "currency": "KRW",
+      "rate_on_date": null,
+      "krw_amount": 6261900,
+      "note": ""
+    },
+    {
+      "id": "mwjywrds1l0iz",
+      "matterId": "mtbeaqaa7rmnm",
+      "date": "2026-11-17",
+      "amount": 40000000,
+      "currency": "KRW",
+      "rate_on_date": null,
+      "krw_amount": 40000000,
       "note": ""
     },
     {
