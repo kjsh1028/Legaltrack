@@ -5298,6 +5298,14 @@
   ],
   "entries": [
     {
+      "id": "mxwr1t18faztz",
+      "matterId": "mw92ocppsdc2f",
+      "date": "2026-12-21",
+      "minutes": 60,
+      "description": "고객 전화, 일정 및 매수인 제안 조건 관련 내부 논의,",
+      "billable": true
+    },
+    {
       "id": "mxwr0v8ifafim",
       "matterId": "mq20ac8bqbt35",
       "date": "2026-12-21",
