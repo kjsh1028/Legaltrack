@@ -5298,6 +5298,14 @@
   ],
   "entries": [
     {
+      "id": "mxyoei6gm75yw",
+      "matterId": "mq20ac8bqbt35",
+      "date": "2026-12-22",
+      "minutes": 120,
+      "description": "장지앙 그룹 해외팀 양연비 미팅",
+      "billable": false
+    },
+    {
       "id": "mxrkq5w0f8cpl",
       "matterId": "mq20ac8bqbt35",
       "date": "2026-12-17",
