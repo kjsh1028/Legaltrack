@@ -10944,6 +10944,14 @@
       "minutes": 90,
       "description": "동현·진합과 1단계 최종 견적서(의사결정지원 제안서 v4) 논의 및 제출",
       "billable": true
+    },
+    {
+      "id": "mxy6j5jdox84e",
+      "matterId": "mw92ocppsdc2f",
+      "date": "2026-12-22",
+      "minutes": 60,
+      "description": "조영훈 CFO와 전화 소통, 일정 관련 문서 작성 및 고객 송부",
+      "billable": true
     }
   ],
   "payments": [
