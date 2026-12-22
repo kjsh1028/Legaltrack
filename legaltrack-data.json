@@ -10936,6 +10936,14 @@
       "minutes": 90,
       "description": "YubiKey·MAQOR(KQC) 시장 보고서 검토 및 회신 의견 작성",
       "billable": false
+    },
+    {
+      "id": "mxy48369r36g6",
+      "matterId": "mtten8l5dokbz",
+      "date": "2026-12-22",
+      "minutes": 90,
+      "description": "동현·진합과 1단계 최종 견적서(의사결정지원 제안서 v4) 논의 및 제출",
+      "billable": true
     }
   ],
   "payments": [
