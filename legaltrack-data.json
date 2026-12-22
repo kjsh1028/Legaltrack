@@ -10928,6 +10928,14 @@
       "minutes": 120,
       "description": "김훈 변호사 미팅",
       "billable": false
+    },
+    {
+      "id": "mxy400p0srrg0",
+      "matterId": "mq20ac8bqbt35",
+      "date": "2026-12-22",
+      "minutes": 90,
+      "description": "알렉스 형님 YubiKey·MAQOR(KQC) 시장 보고서 검토 및 회신 의견 작성",
+      "billable": false
     }
   ],
   "payments": [
