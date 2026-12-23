@@ -13646,6 +13646,17 @@
   ],
   "cardExpenses": [
     {
+      "id": "mxzjab7bixpuo",
+      "date": "2026-12-23",
+      "amount": 461,
+      "currency": "CNY",
+      "category": "교통",
+      "merchant": "Didi",
+      "content": "회의 장소 택시 이동",
+      "attendees": [],
+      "matterId": "mq20hw066a9x0"
+    },
+    {
       "id": "mxlh6jrlxacth",
       "date": "2026-12-13",
       "amount": 330,
