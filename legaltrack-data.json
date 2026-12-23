@@ -13654,6 +13654,17 @@
   ],
   "cardExpenses": [
     {
+      "id": "mxzr365uiv0bf",
+      "date": "2026-12-23",
+      "amount": 39800,
+      "currency": "KRW",
+      "category": "교통",
+      "merchant": "카카오 택시",
+      "content": "한국 공항 이동",
+      "attendees": [],
+      "matterId": "mq33mk2e2x560"
+    },
+    {
       "id": "mxzjab7bixpuo",
       "date": "2026-12-23",
       "amount": 461,
