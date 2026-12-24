@@ -5659,6 +5659,14 @@
   ],
   "entries": [
     {
+      "id": "my1c5hl491zcw",
+      "matterId": "mq20hw066a9x0",
+      "date": "2026-12-24",
+      "minutes": 60,
+      "description": "법인세와 토지증치세의 부담 비율 및 감자와의 관계 법적 검토",
+      "billable": true
+    },
+    {
       "id": "my19gi0g43ysm",
       "matterId": "mq20ac8bqbt35",
       "date": "2026-12-24",
