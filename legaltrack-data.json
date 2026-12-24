@@ -5617,7 +5617,7 @@
       "name": "중국인 유학생 형사사건 (대성 김계향 소개)",
       "client": "대성법무법인",
       "type": "litigation",
-      "status": "prospect",
+      "status": "failed",
       "areas": [
         "형사"
       ],
@@ -5649,7 +5649,12 @@
       "driveLinkLabel": "사건 폴더",
       "memo": "대성 김계향 변호사 소개(12/24). 할 일: 형사팀 수임 가능 여부 문의, 김계향 변호사 회신, 다음 일정 확인",
       "clientId": "mq68okj1cjjmr",
-      "contactId": "mrk23pjiepb6z"
+      "contactId": "mrk23pjiepb6z",
+      "failed_date": "2026-12-24",
+      "fail_category": "기타",
+      "fail_reason": "율촌 수행 적합하지 않음",
+      "fail_competitor": "",
+      "fail_memo": ""
     }
   ],
   "entries": [
