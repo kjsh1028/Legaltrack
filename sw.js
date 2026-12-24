@@ -1,4 +1,4 @@
-const CACHE_NAME = 'legaltrack-v2026121201';
+const CACHE_NAME = 'legaltrack-v2026122401';
 const ALWAYS_NETWORK = ['/Legaltrack/', '/Legaltrack/index.html', '/Legaltrack/sw.js'];
 
 self.addEventListener('install', e => {

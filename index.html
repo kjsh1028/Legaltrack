@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta name="app-version" content="2026121201">
+<meta name="app-version" content="2026122401">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
@@ -583,7 +583,7 @@ if('serviceWorker' in navigator){
 
 
 const CFG_KEY='lt_cfg_v7',LOCAL_KEY='lt_data_v7';
-const APP_VERSION='2026121201';
+const APP_VERSION='2026122401';
 let CFG={supaUrl:'',supaKey:'',usdKrw:1380,cnyKrw:190,ghToken:'',ghRepo:'kjsh1028/Legaltrack',ghBranch:'main',anthropicKey:'',driveSyncUrl:''};
 let D={matters:[],entries:[],payments:[],clients:[],contacts:[],todos:[],expenses:[],cardExpenses:[]};
 let curTab=0,timerObj=null,timerIv=null;
@@ -1314,7 +1314,7 @@ function renderMatterDetailLayer(){
       return rows;
     })()}
     ${rb.amount?irow('수임액',`<b style="color:${mt.color}">${fmtM(rb.amount,rb.currency)}</b>${rb.currency!=='KRW'?' ≈'+fmtK(retK):''}`):''}
-    ${(()=>{const ex=(D.expenses||[]).filter(e=>e.matterId===m.id);if(!ex.length)return'';const bc={};ex.forEach(e=>{bc[e.currency||'KRW']=(bc[e.currency||'KRW']||0)+parseFloat(e.amount||0);});return irow('외부비용',`<span style="color:var(--r)">-${Object.entries(bc).map(([c,a])=>fmtM(a,c)).join('+')}</span>`);})()}
+    ${(()=>{const ex=(D.expenses||[]).filter(e=>e.matterId===m.id);if(!ex.length)return'';const bc={};ex.forEach(e=>{bc[e.currency||'KRW']=(bc[e.currency||'KRW']||0)+parseFloat(e.amount||0);});return irow('외부비용',`<span onclick="mdTab('pay')" style="color:var(--r);cursor:pointer">-${Object.entries(bc).map(([c,a])=>fmtM(a,c)).join('+')} <small style="color:var(--text3);font-size:11px">${ex.length}건 ›</small></span>`);})()}
     ${m.type==='litigation'?`
       ${m.lit_retainer?irow('착수금',fmtM(m.lit_retainer,m.retainer_cur||'KRW')):''}
       ${m.lit_balance?irow('잔금',fmtM(m.lit_balance,m.retainer_cur||'KRW')):''}
@@ -3461,18 +3461,28 @@ function openExpenseModal(mid, eid){
   const m=D.matters.find(x=>x.id===mid);
   if(!m)return;
   const em=eid?(D.expenses||[]).find(x=>x.id===eid):null;
+  /* 새로 등록할 때도 이미 등록된 외부 비용을 맨 위에 보여 준다(2026-12-24: 빈 등록 칸만 보여 등록이 안 된 줄 알았음). 누르면 그 건 수정 */
+  const others=em?[]:(D.expenses||[]).filter(e=>e.matterId===mid);
+  const defCur=em?.currency||(others.length?others[others.length-1].currency:(m.cap_cur||m.retainer_cur||'KRW'))||'KRW';
+  const listHTML=others.length?`<div style="font-size:12px;font-weight:700;color:var(--text2);margin:2px 0 6px">이미 등록된 외부 비용 ${others.length}건</div>
+<div style="border:1px solid var(--border);border-radius:10px;margin-bottom:14px;overflow:hidden">${others.map(e=>`<div onclick="openExpenseModal('${mid}','${e.id}')" style="display:flex;align-items:center;gap:6px;padding:9px 11px;border-bottom:1px solid var(--border);cursor:pointer;font-size:13px">
+  <b style="flex:0 0 auto">${e.vendor||'—'}</b><span style="flex:1;min-width:0;color:var(--text3);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${e.note||''}</span>
+  <span style="color:${e.paidDate?'var(--text3)':'var(--r)'};white-space:nowrap">${fmtM(e.amount,e.currency||'KRW')}</span>
+  <span style="font-size:10px;padding:2px 6px;border-radius:8px;white-space:nowrap;background:${e.paidDate?'#dcfce7':'#fee2e2'};color:${e.paidDate?'var(--g2)':'var(--r)'}">${e.paidDate?fmtDF(e.paidDate):'미지급'}</span></div>`).join('')}</div>
+<div style="font-size:12px;font-weight:700;color:var(--text2);margin-bottom:6px">새로 추가</div>`:'';
   document.getElementById('modalArea').innerHTML=`
 <div class="mbg" onclick="if(event.target===this)closeModal()">
 <div class="msh" style="max-width:440px"><div class="mhdl"></div>
 <div class="mttl">💸 외부 비용 ${em?'수정':'등록'}</div>
 <div style="font-size:12px;font-weight:600;color:var(--text2);margin-bottom:11px">[${m.code}] ${m.name}</div>
+${listHTML}
 <div class="field"><label>협력사 / 외부기관 *</label><input id="exVendor" value="${em?.vendor||''}" placeholder="세무법인 XX, 번역회사 등"></div>
 <div class="cur-row">
   <div class="field"><label>금액 *</label><input id="exAmt" value="${em?.amount||''}" placeholder="50,000" oninput="numInput(this)" inputmode="numeric"></div>
   <div class="field cs"><label>통화</label><select id="exCur">
-    <option value="KRW" ${(em?.currency||'KRW')==='KRW'?'selected':''}>₩ KRW</option>
-    <option value="USD" ${em?.currency==='USD'?'selected':''}>$ USD</option>
-    <option value="CNY" ${em?.currency==='CNY'?'selected':''}>¥ CNY</option>
+    <option value="KRW" ${defCur==='KRW'?'selected':''}>₩ KRW</option>
+    <option value="USD" ${defCur==='USD'?'selected':''}>$ USD</option>
+    <option value="CNY" ${defCur==='CNY'?'selected':''}>¥ CNY</option>
   </select></div>
 </div>
 <div class="field"><label>메모</label><input id="exNote" value="${em?.note||''}" placeholder="법인청산 세무처리 위탁 등"></div>
