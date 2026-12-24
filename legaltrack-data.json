@@ -5614,6 +5614,14 @@
   ],
   "entries": [
     {
+      "id": "my100nf1ero0k",
+      "matterId": "mw92ocppsdc2f",
+      "date": "2026-12-24",
+      "minutes": 60,
+      "description": "이사회 구성 관련 고객 질의에 대한 내부 검토",
+      "billable": true
+    },
+    {
       "id": "my100065m55xm",
       "matterId": "mtbeaqaa7rmnm",
       "date": "2026-12-24",
