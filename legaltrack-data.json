@@ -5659,6 +5659,14 @@
   ],
   "entries": [
     {
+      "id": "my19fywzs1e2c",
+      "matterId": "mq20ac8bqbt35",
+      "date": "2026-12-24",
+      "minutes": 120,
+      "description": "cori 박정현 미팅",
+      "billable": false
+    },
+    {
       "id": "my05tng9shb2i",
       "matterId": "ms9pckny0mc2l",
       "date": "2026-12-23",
