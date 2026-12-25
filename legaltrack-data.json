@@ -5659,6 +5659,14 @@
   ],
   "entries": [
     {
+      "id": "my2y3f9jr10gw",
+      "matterId": "mq20ac8bqbt35",
+      "date": "2026-12-25",
+      "minutes": 180,
+      "description": "비즈와치 조용만 기자 미팅",
+      "billable": false
+    },
+    {
       "id": "my1c5hl491zcw",
       "matterId": "mq20hw066a9x0",
       "date": "2026-12-24",
