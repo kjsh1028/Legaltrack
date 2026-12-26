@@ -579,7 +579,7 @@
       "id": "mq7sygz2qvulp",
       "code": "정림건축종합건축사사무소/GEN/우시법인",
       "name": "정림건축 노동분쟁",
-      "client": "정밀건축",
+      "client": "정림건축",
       "type": "fixed-f",
       "status": "closed",
       "retainer_amount": 20000000,
@@ -2368,7 +2368,7 @@
       "driveLinkLabel": "사건 폴더",
       "memo": "",
       "clientId": "mtfmkkb9ei6no",
-      "contactId": "mtfmkw05kzrch",
+      "contactId": "mrhevwxxw2k9k",
       "areas": [
         "M&A"
       ]
@@ -2820,7 +2820,7 @@
       "driveLinkLabel": "사건 폴더",
       "memo": "",
       "clientId": "mue4byeq6whka",
-      "contactId": "mue4brkfj8re1",
+      "contactId": "ms7c6g39vahfn",
       "failed_date": "2026-10-08",
       "fail_category": "의뢰인 내부 결정",
       "fail_reason": "",
@@ -11894,8 +11894,8 @@
     },
     {
       "id": "mqg8p08x45lt9",
-      "name": "정밀건축",
-      "fullname": "정밀건축",
+      "name": "정림건축",
+      "fullname": "정림건축",
       "industry": "건설",
       "country": "한국",
       "status": "active",
@@ -12078,7 +12078,7 @@
       "name": "권오빈",
       "title": "변호사",
       "dept": "준법경영실",
-      "company": "정밀건축",
+      "company": "정림건축",
       "clientId": "mqg8p08x45lt9",
       "email": "obin.kwon3@junglim.com",
       "mobile": "+82 010 4497 7844",
@@ -12252,7 +12252,7 @@
       "dept": "법무팀",
       "company": "시몬느",
       "clientId": "mrmpq7vup24av",
-      "email": "mailto:cabin@simone.co.kr",
+      "email": "cabin@simone.co.kr",
       "mobile": "+82-10-8701-3936",
       "tel": "",
       "wechat": "",
@@ -12382,7 +12382,7 @@
       "mobile": "+82010-2300-0635",
       "email": "hwang@tsj-holdings.com",
       "wechat": "",
-      "company": "TSJ 티에스제이 황동우 임세만"
+      "company": "TSJ홀딩스 / 시원이노텍"
     },
     {
       "id": "mq68nojlhjgx4",
@@ -12412,16 +12412,6 @@
       "email": "wenye.shi@hankunlaw.com",
       "wechat": "",
       "company": "Hankun"
-    },
-    {
-      "id": "mtfmkw05kzrch",
-      "name": "황동우",
-      "clientId": "mtfmkkb9ei6no",
-      "title": "",
-      "mobile": "",
-      "email": "",
-      "wechat": "",
-      "company": "시원이노텍"
     },
     {
       "id": "mtggp85x49j5b",
@@ -12462,16 +12452,6 @@
       "email": "louqing@tclawfirm.com",
       "wechat": "",
       "company": "T&C 로펌"
-    },
-    {
-      "id": "mue4brkfj8re1",
-      "name": "김훈",
-      "clientId": "mue4b1zn04w5o",
-      "title": "변호사",
-      "mobile": "",
-      "email": "",
-      "wechat": "",
-      "company": "김훈"
     },
     {
       "id": "mwu54b0k779jz",
