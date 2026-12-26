@@ -5659,6 +5659,14 @@
   ],
   "entries": [
     {
+      "id": "my4dw0c4oawcj",
+      "matterId": "mq20ac8bqbt35",
+      "date": "2026-12-26",
+      "minutes": 150,
+      "description": "메인 스트리트 박순우 점심 미팅",
+      "billable": false
+    },
+    {
       "id": "my100nf1ero0k",
       "matterId": "mw92ocppsdc2f",
       "date": "2026-12-24",
